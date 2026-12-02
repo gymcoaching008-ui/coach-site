@@ -2,7 +2,7 @@
 
 Public site, client area and admin dashboard for an online coach. Built from the Coach Site Blueprint.
 
-Status: **phase 1 of 5** (foundation and home page). Everything is placeholder content.
+Status: **phase 2 of 5** done. Home page plus about, results, contact, privacy (draft), sign-up, sign-in and reset-password, in Greek and English. Forms validate but do not send anything until phase 3 connects Supabase and email. Everything is placeholder content; text in [square brackets] must be replaced.
 
 ## Run it
 
@@ -22,7 +22,8 @@ Needs Node 20 or newer.
 | Brand name, email, social links, plan prices | `src/content/site.ts` |
 | Colours and fonts (design tokens) | `src/app/globals.css` |
 | Home page sections | `src/app/[lang]/page.tsx` |
-| Header and footer | `src/components/` |
+| Header, footer, hero, dial, forms, page header | `src/components/` |
+| Inner pages | `src/app/[lang]/<page>/page.tsx` |
 | Language redirect | `src/proxy.ts` |
 
 ## Placeholders to replace

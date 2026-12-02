@@ -7,6 +7,8 @@ import type { Locale } from "@/content/locales";
 import { brand } from "@/content/site";
 
 type Nav = {
+  results: string;
+  contact: string;
   approach: string;
   plans: string;
   about: string;
@@ -41,10 +43,10 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
   const otherPath = pathname.replace(/^\/(el|en)(?=\/|$)/, `/${other}`);
 
   const links = [
-    { href: `/${lang}#approach`, label: nav.approach },
     { href: `/${lang}#plans`, label: nav.plans },
-    { href: `/${lang}#about`, label: nav.about },
-    { href: `/${lang}#faq`, label: nav.faq },
+    { href: `/${lang}/results`, label: nav.results },
+    { href: `/${lang}/about`, label: nav.about },
+    { href: `/${lang}/contact`, label: nav.contact },
   ];
 
   return (

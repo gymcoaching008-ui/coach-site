@@ -51,14 +51,14 @@ export function Dial({ progress, tone = "ink", className = "", style }: Props) {
             cy="280"
             r={R}
             fill="none"
-            stroke="var(--color-pine)"
-            strokeWidth="1.5"
+            stroke={tone === "ink" ? "var(--color-pine)" : stroke}
+            strokeWidth={tone === "ink" ? 1.5 : 2.5}
             strokeLinecap="round"
             strokeDasharray={C}
             strokeDashoffset={C * (1 - progress)}
             transform="rotate(-90 280 280)"
           />
-          <circle cx={280 + R * Math.cos(angle)} cy={280 + R * Math.sin(angle)} r="5" fill="var(--color-pine)" />
+          <circle cx={280 + R * Math.cos(angle)} cy={280 + R * Math.sin(angle)} r={tone === "ink" ? 5 : 7} fill={tone === "ink" ? "var(--color-pine)" : stroke} />
         </>
       )}
     </svg>

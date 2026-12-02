@@ -14,7 +14,10 @@
     "close": "Close",
     "skip": "Skip to content",
     "switchLanguage": "ΕΛ",
-    "switchLanguageLabel": "Αλλαγή σε ελληνικά"
+    "switchLanguageLabel": "Αλλαγή σε ελληνικά",
+    "results": "Results",
+    "contact": "Contact",
+    "home": "Home"
   },
   "hero": {
     "title": "Training and nutrition, planned around you.",
@@ -186,5 +189,178 @@
     "contact": "Contact",
     "privacy": "Privacy",
     "rights": "All rights reserved."
+  },
+  "aboutPage": {
+    "meta": "The coach",
+    "title": "The coach",
+    "lead": "[One sentence on who the coach is and who they work with.]",
+    "photo": "[Photo of the coach]",
+    "storyTitle": "The story",
+    "story": [
+      "[How they started training and what brought them to coaching.]",
+      "[What working with athletes taught them and how it shaped the way they coach today.]",
+      "[What someone starting with them can expect.]"
+    ],
+    "principlesTitle": "How they work",
+    "principles": [
+      {
+        "title": "A plan before intensity",
+        "text": "Every program starts from your goal, your time and your equipment, not from a ready-made template."
+      },
+      {
+        "title": "Measure, then change",
+        "text": "Changes come from the weekly check-ins, not from how the day feels."
+      },
+      {
+        "title": "Simple and sustainable",
+        "text": "A few rules you can keep for years, instead of many that wear you out in a month."
+      }
+    ],
+    "credentialsTitle": "Certifications and experience",
+    "credentials": [
+      "[Certification or studies]",
+      "[Years of experience]",
+      "[Competitions or awards, if any]"
+    ],
+    "cta": "Start the questionnaire"
+  },
+  "resultsPage": {
+    "meta": "Results",
+    "title": "Results",
+    "lead": "Athletes who work with the coach. Every photo is published only with the athlete's written consent.",
+    "before": "Before",
+    "after": "After",
+    "items": [
+      {
+        "name": "[Name]",
+        "detail": "[Length and result]",
+        "quote": "[A few words from the athlete, with their consent.]"
+      },
+      {
+        "name": "[Name]",
+        "detail": "[Length and result]",
+        "quote": "[A few words from the athlete, with their consent.]"
+      },
+      {
+        "name": "[Name]",
+        "detail": "[Length and result]",
+        "quote": "[A few words from the athlete, with their consent.]"
+      },
+      {
+        "name": "[Name]",
+        "detail": "[Length and result]",
+        "quote": "[A few words from the athlete, with their consent.]"
+      }
+    ],
+    "cta": "Want to be next?",
+    "ctaButton": "Start"
+  },
+  "contactPage": {
+    "meta": "Contact",
+    "title": "Contact",
+    "lead": "To start coaching, the quickest way is the questionnaire. For anything else, write to us.",
+    "emailLabel": "Email",
+    "socialLabel": "Social",
+    "replyTime": "We reply within two working days.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send message",
+      "sent": "The form will send messages once email is connected (next phase). Until then, write to the email above."
+    },
+    "quizTitle": "Ready to start?",
+    "quizButton": "Start the questionnaire"
+  },
+  "privacyPage": {
+    "meta": "Privacy notice",
+    "title": "Privacy notice",
+    "draft": "Draft. It must be reviewed by a qualified person before the site goes live.",
+    "updated": "Last updated: [date]",
+    "sections": [
+      {
+        "title": "Who we are",
+        "text": [
+          "The data controller is [full name or business name], [address], [email]."
+        ]
+      },
+      {
+        "title": "What we collect",
+        "text": [
+          "Account details: name, email and password (stored encrypted).",
+          "Questionnaire answers, which include health data such as injuries, conditions and medication.",
+          "Weekly check-ins: weight, measurements, notes and progress photos.",
+          "Payment records the coach enters: amount, date and method. We never store card details."
+        ]
+      },
+      {
+        "title": "Why we use it",
+        "text": [
+          "To write and adjust your program and to stay in touch with you.",
+          "We process health data only with your explicit consent, which you give in the questionnaire and can withdraw at any time."
+        ]
+      },
+      {
+        "title": "Where it is stored",
+        "text": [
+          "On servers inside the European Union, through the providers [Supabase] and [Vercel]. Your photos are private and only the coach can see them.",
+          "Photos appear on the Results page only with your separate, written consent."
+        ]
+      },
+      {
+        "title": "How long",
+        "text": [
+          "While you are an active athlete and for [period] after your plan ends, unless you ask us to delete it sooner."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "text": [
+          "You can ask to access, correct, delete or get a copy of your data, and withdraw your consent, by writing to [email].",
+          "You can also complain to the Hellenic Data Protection Authority (www.dpa.gr)."
+        ]
+      }
+    ]
+  },
+  "auth": {
+    "signUpMeta": "Create an account",
+    "signUpTitle": "Create your account",
+    "signUpLead": "Next you'll fill in a short questionnaire, and the coach will get in touch.",
+    "chosenPlan": "Plan you picked:",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "agree": "I have read the {privacy}.",
+    "privacyLink": "privacy notice",
+    "signUpButton": "Create account",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "signInMeta": "Sign in",
+    "signInTitle": "Welcome back",
+    "signInLead": "Sign in to see your program and send your weekly check-in.",
+    "forgot": "Forgot your password?",
+    "signInButton": "Sign in",
+    "noAccount": "No account yet?",
+    "signUpLink": "Create one",
+    "resetMeta": "Reset password",
+    "resetTitle": "Forgot your password?",
+    "resetLead": "Enter your email and we'll send you a link to set a new one.",
+    "resetButton": "Send link",
+    "backToSignIn": "Back to sign in",
+    "notYet": "Accounts go live in the next phase, once the database is connected. The form doesn't send anything yet.",
+    "required": "Fill in this field.",
+    "invalidEmail": "Enter a valid email, e.g. name@example.com.",
+    "shortPassword": "The password needs at least 8 characters.",
+    "mustAgree": "Please read the privacy notice first.",
+    "panelTitle": "One plan, one coach, a check-in every week.",
+    "panelSteps": [
+      "Account",
+      "Questionnaire",
+      "Call with the coach",
+      "Your program"
+    ]
   }
 }

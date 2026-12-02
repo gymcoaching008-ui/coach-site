@@ -31,7 +31,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body className="min-h-dvh">
         <Header lang={lang} nav={dict.nav} />
         <main id="main">{children}</main>
-        <Footer lang={lang} footer={dict.footer} />
+        <Footer lang={lang} footer={dict.footer} nav={dict.nav} />
       </body>
     </html>
   );
