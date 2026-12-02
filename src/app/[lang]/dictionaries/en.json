@@ -1,147 +1,94 @@
 {
   "meta": {
-    "title": "Forma Coaching | Online training and nutrition",
-    "description": "A personal training, nutrition and supplement plan, with a progress check every week."
+    "title": "Online coaching | Training and nutrition",
+    "description": "A personal training and nutrition plan, with a progress check every week."
   },
   "nav": {
-    "coaching": "Packages",
-    "results": "Results",
-    "story": "My story",
-    "contact": "Contact",
+    "approach": "Approach",
+    "plans": "Plans",
+    "about": "About",
+    "faq": "Questions",
     "signIn": "Sign in",
-    "start": "Start now",
+    "start": "Start",
     "menu": "Menu",
     "close": "Close",
-    "switchLanguage": "Ελληνικά",
+    "skip": "Skip to content",
+    "switchLanguage": "ΕΛ",
     "switchLanguageLabel": "Αλλαγή σε ελληνικά"
   },
   "hero": {
-    "title": "Build your body with a plan.",
-    "lead": "A personal training, nutrition and supplement plan, with a progress check every week. Online, wherever you live.",
-    "primary": "Start now",
-    "secondary": "See the packages",
-    "photo": "Photo of the coach",
-    "spots": "Taking new athletes for January"
+    "title": "Training and nutrition, planned around you.",
+    "lead": "One personal plan, one coach, and a check-in every week. Online, wherever you are.",
+    "primary": "Start the questionnaire",
+    "secondary": "See the plans",
+    "rulerLabel": "A 12-week program with a check-in every week",
+    "rulerStart": "Week 1",
+    "rulerEnd": "Week 12",
+    "rulerCaption": "A check-in every week. An adjustment after every check-in."
   },
-  "credentials": {
-    "label": "The coach in numbers",
-    "items": [
-      { "value": "12", "label": "years of competitive training" },
-      { "value": "5", "label": "first places at competitions in Greece" },
-      { "value": "300+", "label": "athletes on a personal plan" },
-      { "value": "3", "label": "languages: Greek, English, Arabic" }
-    ]
-  },
-  "included": {
-    "title": "What you get",
-    "lead": "Three parts, written for you and adjusted at every check-in.",
+  "approach": {
+    "title": "A few things, done right, done consistently.",
     "items": [
       {
-        "title": "Training program",
-        "text": "Days, exercises, sets and reps for the equipment and time you have. It changes when your progress stalls."
+        "title": "Training",
+        "text": "Exercises, sets and reps for the time and equipment you have, at the gym or at home."
       },
       {
-        "title": "Nutrition plan",
-        "text": "Calories and macros built from food you already eat. No lists of banned foods."
+        "title": "Nutrition",
+        "text": "A plan built from food you already eat. No banned foods and no fad diets."
       },
       {
-        "title": "Supplement guide",
-        "text": "Only what you need, when and how much. Nothing you have to buy from us."
+        "title": "Check-ins",
+        "text": "Every week you send your weight, measurements and photos. The plan changes with your progress."
       }
     ]
   },
   "how": {
     "title": "How you start",
     "steps": [
-      { "title": "Create an account", "text": "Name, email and password. Two minutes." },
-      { "title": "Fill in the questionnaire", "text": "Goal, training, nutrition, health. About ten minutes." },
-      { "title": "We talk and you pick a package", "text": "We call you within 48 hours. Payment happens outside the site." },
-      { "title": "You get your program", "text": "It's in your account, on your phone or computer." },
-      { "title": "A check-in every week", "text": "Send your weight, measurements and photos. The program adjusts." }
+      { "title": "Create an account", "text": "Name, email and password." },
+      { "title": "Fill in the questionnaire", "text": "Goal, training, nutrition and health. About ten minutes." },
+      { "title": "We talk", "text": "We call you within two working days and you pick a plan. Payment happens outside the site." },
+      { "title": "You start", "text": "Your program appears in your account, and check-ins begin in week one." }
     ]
   },
-  "packages": {
-    "title": "Packages",
-    "lead": "Every package includes a training, nutrition and supplement plan.",
-    "columns": {
-      "package": "Package",
-      "duration": "Length",
-      "checkIns": "Check-ins",
-      "calls": "Video calls",
-      "price": "Price"
-    },
-    "groups": [
-      { "id": "standard", "title": "Coaching", "text": "For fat loss, muscle gain and better overall fitness." },
-      { "id": "pro", "title": "Competition prep", "text": "For athletes stepping on stage: peak week, posing, show day." }
-    ],
+  "plans": {
+    "title": "Plans",
+    "lead": "Every plan includes a training program, a nutrition plan and access to your account.",
     "items": {
-      "starter": { "name": "Starter", "checkIns": "Every 2 weeks", "calls": "—" },
-      "performance": { "name": "Performance", "checkIns": "Every week", "calls": "1 a month" },
-      "elite": { "name": "Elite", "checkIns": "Every week", "calls": "1 a week" },
-      "prep": { "name": "Prep", "checkIns": "Every week", "calls": "1 a week" },
-      "prepPro": { "name": "Prep Pro", "checkIns": "Every week", "calls": "1 a week" },
-      "season": { "name": "Full Season", "checkIns": "Every week", "calls": "1 a week + show day" }
+      "month": { "name": "One month", "features": ["Check-in every two weeks", "Replies within 48 hours"] },
+      "quarter": { "name": "Three months", "features": ["Check-in every week", "One video call a month", "Replies within 24 hours"] },
+      "half": { "name": "Six months", "features": ["Check-in every week", "Video call every two weeks", "Replies within 24 hours"] }
     },
-    "month": "month",
-    "months": "months",
+    "perMonth": "{price} a month",
     "choose": "Choose",
-    "chooseLabel": "Choose the {name} package",
-    "note": "Prices in euros, VAT included. You pay after our call, outside the site."
+    "chooseLabel": "Choose the {name} plan",
+    "note": "Prices in euros, VAT included. You pay after our call."
   },
-  "results": {
-    "title": "Results",
-    "lead": "Real athletes, shown with their consent.",
-    "before": "Before",
-    "after": "After",
-    "sliderLabel": "Before and after comparison",
-    "items": [
-      { "caption": "16 weeks, −11 kg" },
-      { "caption": "24 weeks, +5 kg of muscle" },
-      { "caption": "12 weeks of prep, 1st place" }
-    ],
-    "all": "All results"
-  },
-  "story": {
-    "quote": "I started at 16 with no program and nobody correcting me. That's why every athlete I coach gets what I didn't have.",
-    "text": "From my first local show to the international stage, I learned that progress comes from consistency and regular checks, not tricks.",
-    "link": "Read my story"
+  "about": {
+    "title": "The coach",
+    "text": "A short introduction goes here: who the coach is, how long they have worked with athletes, and what makes their approach different. Two or three sentences are enough.",
+    "photo": "Photo",
+    "results": "Results",
+    "resultsText": "Before and after photos, shown only with each athlete's written consent.",
+    "resultSlot": "Before and after"
   },
   "faq": {
     "title": "Questions",
     "items": [
-      {
-        "q": "Do I need a gym?",
-        "a": "Not necessarily. The program is written for the equipment you have, including training at home."
-      },
-      {
-        "q": "How do I pay?",
-        "a": "After our call we send you the payment details. Once payment is confirmed, your account is activated and your program appears."
-      },
-      {
-        "q": "What if I have an injury?",
-        "a": "Mention it in the questionnaire and the program is adjusted. Medical issues always need a doctor's opinion too."
-      },
-      {
-        "q": "Can I change package?",
-        "a": "Yes, at the end of each period, or earlier if we agree."
-      },
-      {
-        "q": "Which languages is coaching in?",
-        "a": "Greek, English and Arabic."
-      }
+      { "q": "Do I need a gym?", "a": "No. The program is written for the equipment you have, including at home." },
+      { "q": "How do I pay?", "a": "After our call we send you the payment details. Once payment is confirmed, your account is activated." },
+      { "q": "What if I have an injury?", "a": "Mention it in the questionnaire and the program is adjusted. Medical issues also need a doctor's opinion." },
+      { "q": "Can I change plan?", "a": "Yes, at the end of each period, or earlier if we agree." }
     ]
   },
   "closing": {
-    "title": "Start with the questionnaire.",
-    "text": "Create an account and tell us where you are and where you want to get to. We'll call you within 48 hours.",
-    "button": "Start now"
+    "title": "The first step is a ten-minute questionnaire.",
+    "button": "Start"
   },
   "footer": {
-    "tagline": "Online coaching for training, nutrition and competition prep.",
-    "pages": "Pages",
-    "follow": "Follow",
     "contact": "Contact",
-    "privacy": "Privacy notice",
+    "privacy": "Privacy",
     "rights": "All rights reserved."
   }
 }

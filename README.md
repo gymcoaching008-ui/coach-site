@@ -19,21 +19,21 @@ Needs Node 20 or newer.
 | What | File |
 | --- | --- |
 | Greek and English text | `src/app/[lang]/dictionaries/el.json`, `en.json` |
-| Brand name, email, social links, package prices | `src/content/site.ts` |
+| Brand name, email, social links, plan prices | `src/content/site.ts` |
 | Colours and fonts (design tokens) | `src/app/globals.css` |
 | Home page sections | `src/app/[lang]/page.tsx` |
-| Header, footer, before/after slider | `src/components/` |
+| Header and footer | `src/components/` |
 | Language redirect | `src/proxy.ts` |
 
 ## Placeholders to replace
 
-- Brand name "Forma", email, social links
-- Credential numbers and the story quote
-- Package names and prices (move to the database in phase 2)
-- Coach photo in the hero, and before/after photos (only with each client's written consent)
+- Brand name "coach.", email, social links
+- The coach introduction text
+- Plan names, prices and features (move to the database in phase 2)
+- Coach photo and before/after photos (only with each client's written consent)
 
 ## Notes
 
 - Next.js 16 with cache components. Read `node_modules/next/dist/docs/` before changing routing or caching; several APIs differ from older versions.
 - Languages use Next's built-in dictionary pattern rather than next-intl.
-- Fonts are self-hosted from npm (Fira Sans Extra Condensed, Commissioner), both with full Greek support.
+- One typeface, Commissioner, self-hosted from npm, with full Greek support.
