@@ -24,7 +24,18 @@
     "rulerLabel": "A 12-week program with a check-in every week",
     "rulerStart": "Week 1",
     "rulerEnd": "Week 12",
-    "rulerCaption": "A check-in every week. An adjustment after every check-in."
+    "rulerCaption": "A check-in every week. An adjustment after every check-in.",
+    "cardLabel": "Example of an athlete's account",
+    "cardWeek": "Week",
+    "cardOf": "of 12",
+    "cardWeight": "Weight",
+    "cardTasks": [
+      "Workouts",
+      "Nutrition",
+      "Weekly check-in"
+    ],
+    "cardNext": "Next check-in: Monday",
+    "cardExample": "Example"
   },
   "approach": {
     "title": "A few things, done right, done consistently.",
@@ -46,19 +57,51 @@
   "how": {
     "title": "How you start",
     "steps": [
-      { "title": "Create an account", "text": "Name, email and password." },
-      { "title": "Fill in the questionnaire", "text": "Goal, training, nutrition and health. About ten minutes." },
-      { "title": "We talk", "text": "We call you within two working days and you pick a plan. Payment happens outside the site." },
-      { "title": "You start", "text": "Your program appears in your account, and check-ins begin in week one." }
+      {
+        "title": "Create an account",
+        "text": "Name, email and password."
+      },
+      {
+        "title": "Fill in the questionnaire",
+        "text": "Goal, training, nutrition and health. About ten minutes."
+      },
+      {
+        "title": "We talk",
+        "text": "We call you within two working days and you pick a plan. Payment happens outside the site."
+      },
+      {
+        "title": "You start",
+        "text": "Your program appears in your account, and check-ins begin in week one."
+      }
     ]
   },
   "plans": {
     "title": "Plans",
     "lead": "Every plan includes a training program, a nutrition plan and access to your account.",
     "items": {
-      "month": { "name": "One month", "features": ["Check-in every two weeks", "Replies within 48 hours"] },
-      "quarter": { "name": "Three months", "features": ["Check-in every week", "One video call a month", "Replies within 24 hours"] },
-      "half": { "name": "Six months", "features": ["Check-in every week", "Video call every two weeks", "Replies within 24 hours"] }
+      "month": {
+        "name": "One month",
+        "features": [
+          "Check-in every two weeks",
+          "Replies within 48 hours"
+        ]
+      },
+      "quarter": {
+        "name": "Three months",
+        "features": [
+          "Check-in every week",
+          "One video call a month",
+          "Replies within 24 hours"
+        ]
+      },
+      "half": {
+        "name": "Six months",
+        "features": [
+          "Check-in every week",
+          "Video call every two weeks",
+          "Replies within 24 hours"
+        ]
+      }
     },
     "perMonth": "{price} a month",
     "choose": "Choose",
@@ -76,10 +119,22 @@
   "faq": {
     "title": "Questions",
     "items": [
-      { "q": "Do I need a gym?", "a": "No. The program is written for the equipment you have, including at home." },
-      { "q": "How do I pay?", "a": "After our call we send you the payment details. Once payment is confirmed, your account is activated." },
-      { "q": "What if I have an injury?", "a": "Mention it in the questionnaire and the program is adjusted. Medical issues also need a doctor's opinion." },
-      { "q": "Can I change plan?", "a": "Yes, at the end of each period, or earlier if we agree." }
+      {
+        "q": "Do I need a gym?",
+        "a": "No. The program is written for the equipment you have, including at home."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "After our call we send you the payment details. Once payment is confirmed, your account is activated."
+      },
+      {
+        "q": "What if I have an injury?",
+        "a": "Mention it in the questionnaire and the program is adjusted. Medical issues also need a doctor's opinion."
+      },
+      {
+        "q": "Can I change plan?",
+        "a": "Yes, at the end of each period, or earlier if we agree."
+      }
     ]
   },
   "closing": {
