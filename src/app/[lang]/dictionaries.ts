@@ -1,0 +1,12 @@
+import "server-only";
+import type { Locale } from "@/content/locales";
+
+const dictionaries = {
+  el: () => import("./dictionaries/el.json").then((m) => m.default),
+  en: () => import("./dictionaries/en.json").then((m) => m.default),
+};
+
+export type Dictionary = Awaited<ReturnType<(typeof dictionaries)["el"]>>;
+
+export const getDictionary = async (locale: Locale): Promise<Dictionary> =>
+  dictionaries[locale]();

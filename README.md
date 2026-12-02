@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coach site
 
-## Getting Started
+Public site, client area and admin dashboard for an online coach. Built from the Coach Site Blueprint.
 
-First, run the development server:
+Status: **phase 1 of 5** (foundation and home page). Everything is placeholder content.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000 → redirects to /el or /en
+npm run build      # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Needs Node 20 or newer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+| --- | --- |
+| Greek and English text | `src/app/[lang]/dictionaries/el.json`, `en.json` |
+| Brand name, email, social links, package prices | `src/content/site.ts` |
+| Colours and fonts (design tokens) | `src/app/globals.css` |
+| Home page sections | `src/app/[lang]/page.tsx` |
+| Header, footer, before/after slider | `src/components/` |
+| Language redirect | `src/proxy.ts` |
 
-## Learn More
+## Placeholders to replace
 
-To learn more about Next.js, take a look at the following resources:
+- Brand name "Forma", email, social links
+- Credential numbers and the story quote
+- Package names and prices (move to the database in phase 2)
+- Coach photo in the hero, and before/after photos (only with each client's written consent)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 16 with cache components. Read `node_modules/next/dist/docs/` before changing routing or caching; several APIs differ from older versions.
+- Languages use Next's built-in dictionary pattern rather than next-intl.
+- Fonts are self-hosted from npm (Fira Sans Extra Condensed, Commissioner), both with full Greek support.

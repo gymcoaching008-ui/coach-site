@@ -1,26 +1,120 @@
 @import "tailwindcss";
+@import "@fontsource-variable/commissioner/wght.css";
+@import "@fontsource/fira-sans-extra-condensed/600.css";
+@import "@fontsource/fira-sans-extra-condensed/800.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Design tokens. The idea: a competition stage.
+  Stage  = the dark, warm room under the lights (hero, results, story, closing).
+  Concrete = the gym floor, where the practical reading happens (included, how, packages, FAQ).
+  Bronze = competition tan; the only accent, used for actions and key numbers.
+*/
+@theme {
+  --color-stage: #1f1a16;
+  --color-stage-raised: #2b241e;
+  --color-stage-line: #3d342c;
+  --color-chalk: #efeae3;
+  --color-dust: #aaa094;
+  --color-concrete: #d9d6d0;
+  --color-concrete-line: #b9b4ab;
+  --color-ink: #1f1a16;
+  --color-ink-soft: #5c534a;
+  --color-bronze: #c58d59;
+  --color-bronze-bright: #d9a374;
+
+  --font-display: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Commissioner Variable", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-stage);
+  color: var(--color-chalk);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bronze-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The stage light: a narrow beam from above that widens to the floor. */
+.spotlight {
+  background:
+    radial-gradient(38% 42% at 74% 0%, rgb(236 196 150 / 0.30), transparent 72%),
+    radial-gradient(46% 18% at 74% 100%, rgb(197 141 89 / 0.16), transparent 70%);
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(236 196 150 / 0.13), rgb(236 196 150 / 0.02) 85%, transparent);
+  clip-path: polygon(66% 0, 82% 0, 100% 100%, 48% 100%);
+  filter: blur(18px);
+}
+@media (max-width: 767px) {
+  .spotlight::before {
+    clip-path: polygon(38% 0, 62% 0, 92% 100%, 8% 100%);
+  }
+  .spotlight {
+    background:
+      radial-gradient(60% 30% at 50% 0%, rgb(236 196 150 / 0.26), transparent 72%),
+      radial-gradient(70% 14% at 50% 100%, rgb(197 141 89 / 0.14), transparent 70%);
+  }
+}
+
+/* The one orchestrated moment: lights come up, then the headline rises. */
+@media (prefers-reduced-motion: no-preference) {
+  .lights-up {
+    animation: lights-up 1.4s ease-out both;
+  }
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both;
+  }
+  .rise-late {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+  }
+}
+@keyframes lights-up {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Before/after slider thumb */
+.compare-range {
+  appearance: none;
+  background: transparent;
+}
+.compare-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 100%;
+  cursor: ew-resize;
+}
+.compare-range::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
