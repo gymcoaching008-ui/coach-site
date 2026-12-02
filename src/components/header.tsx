@@ -23,11 +23,15 @@ type Nav = {
 export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      setProgress(max > 0 ? h.scrollTop / max : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -44,19 +48,15 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
   ];
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b border-line bg-paper/90 backdrop-blur-md" : "border-b border-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-paper/80 backdrop-blur-xl">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
       >
         {nav.skip}
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-10 px-6 md:h-20 md:px-10">
-        <Link href={`/${lang}`} className="text-xl font-semibold tracking-[-0.02em]">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-10 px-6 md:h-[76px] md:px-8">
+        <Link href={`/${lang}`} className="text-[21px] font-semibold tracking-[-0.03em]">
           {brand.name}
         </Link>
 
@@ -64,7 +64,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
           <ul className="flex gap-8 text-[0.95rem] text-mute">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors hover:text-ink">
+                <Link href={l.href} className="link hover:text-ink">
                   {l.label}
                 </Link>
               </li>
@@ -77,16 +77,16 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
             href={otherPath}
             hrefLang={other}
             aria-label={nav.switchLanguageLabel}
-            className="hidden text-mute hover:text-ink sm:block"
+            className="link hidden text-mute hover:text-ink sm:block"
           >
             {nav.switchLanguage}
           </Link>
-          <Link href={`/${lang}/sign-in`} className="hidden text-mute hover:text-ink sm:block">
+          <Link href={`/${lang}/sign-in`} className="link hidden text-mute hover:text-ink sm:block">
             {nav.signIn}
           </Link>
           <Link
             href={`/${lang}/sign-up`}
-            className="rounded-full bg-pine px-5 py-2 font-medium text-paper transition-colors hover:bg-pine-deep"
+            className="btn inline-flex min-h-11 items-center rounded-full bg-pine px-5 font-medium text-paper"
           >
             {nav.start}
           </Link>
@@ -108,6 +108,12 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
           </button>
         </div>
       </div>
+
+      <div
+        aria-hidden="true"
+        className="-mb-px h-px origin-left bg-pine"
+        style={{ transform: `scaleX(${progress})` }}
+      />
 
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="px-6 pb-8 pt-2 md:hidden">

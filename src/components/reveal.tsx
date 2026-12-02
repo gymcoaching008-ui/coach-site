@@ -1,18 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 
-// Eases content in once as it scrolls into view. Content stays visible
-// for anything already on screen at load, and when motion is reduced.
+// Marks a block for the scroll reveal. Children opt in with the classes
+// .mask, .fade, .draw and .num (see globals.css). Content stays visible
+// when it is already on screen at load, without JavaScript, and when the
+// visitor prefers reduced motion.
 export function Reveal({
   as: Tag = "div",
-  delay = 0,
+  id,
   className = "",
+  style,
   children,
 }: {
   as?: ElementType;
-  delay?: number;
+  id?: string;
   className?: string;
+  style?: CSSProperties;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -21,7 +25,7 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.88) return;
 
     setState("waiting");
     const io = new IntersectionObserver(
@@ -38,12 +42,7 @@ export function Reveal({
   }, []);
 
   return (
-    <Tag
-      ref={ref}
-      data-reveal={state}
-      className={className}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-    >
+    <Tag ref={ref} id={id} data-reveal={state} className={className} style={style}>
       {children}
     </Tag>
   );

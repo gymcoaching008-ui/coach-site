@@ -5,6 +5,7 @@ import { plans } from "@/content/site";
 import { getDictionary, type Dictionary } from "./dictionaries";
 import { Hero } from "@/components/hero";
 import { Reveal } from "@/components/reveal";
+import { Dial } from "@/components/dial";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -26,47 +27,62 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
 type P = { lang: Locale; d: Dictionary };
 
-const wrap = "mx-auto max-w-6xl px-6 md:px-10";
-const section = "border-t border-line py-24 md:py-32";
-const h2 = "text-[clamp(2rem,4vw,3rem)] font-light leading-[1.1] tracking-[-0.025em] text-balance";
+const wrap = "mx-auto max-w-[1200px] px-6 md:px-8";
+const pad = "py-24 md:py-32";
+const h2 = "text-[clamp(2.1rem,4vw,3.25rem)] font-light leading-[1.1] tracking-[-0.035em]";
+const delay = (ms: number) => ({ transitionDelay: `${ms}ms` });
 
 function Approach({ d }: { d: Dictionary }) {
+  const [first, ...rest] = d.approach.title.split(", ");
   return (
-    <section id="approach" className={section}>
-      <div className={`${wrap} grid gap-14 md:grid-cols-12`}>
-        <Reveal as="h2" className={`${h2} max-w-[14ch] md:col-span-5`}>{d.approach.title}</Reveal>
-        <dl className="md:col-span-7">
+    <Reveal as="section" id="approach" className="border-t border-line">
+      <div className={`${wrap} ${pad} grid items-start gap-16 lg:grid-cols-2`}>
+        <h2 className={`${h2} max-w-[13ch] lg:sticky lg:top-36`}>
+          <span className="mask"><span>{rest.length ? `${first},` : first}</span></span>
+          {rest.length > 0 && (
+            <span className="mask"><span style={delay(100)}>{rest.join(", ")}</span></span>
+          )}
+        </h2>
+        <div className="flex flex-col">
           {d.approach.items.map((item, i) => (
-            <Reveal key={item.title} delay={i * 90} className={`grid gap-2 py-7 sm:grid-cols-7 sm:gap-6 ${i > 0 ? "border-t border-line" : "sm:pt-1"}`}>
-              <dt className="text-xl font-medium tracking-[-0.01em] sm:col-span-2">{item.title}</dt>
-              <dd className="max-w-[46ch] text-mute sm:col-span-5">{item.text}</dd>
-            </Reveal>
+            <div key={item.title} className="fade grid grid-cols-[3.5rem_1fr] gap-5 py-8" style={delay(150 + i * 150)}>
+              <span className="pt-1.5 text-sm text-mute tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <div className="draw mb-7 h-px bg-line" style={delay(150 + i * 150)} />
+                <h3 className="text-2xl font-normal tracking-[-0.02em]">{item.title}</h3>
+                <p className="mt-3 max-w-[46ch] text-mute">{item.text}</p>
+              </div>
+            </div>
           ))}
-        </dl>
+        </div>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
 function HowItWorks({ d }: { d: Dictionary }) {
   return (
-    <section className={`${section} bg-paper-deep`}>
-      <div className={wrap}>
-        <Reveal as="h2" className={h2}>{d.how.title}</Reveal>
-        <ol className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+    <Reveal as="section" className="bg-paper-deep">
+      <div className={`${wrap} ${pad}`}>
+        <h2 className={h2}><span className="mask"><span>{d.how.title}</span></span></h2>
+        <ol className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {d.how.steps.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 110}>
-              <span className="block text-5xl font-extralight leading-none tracking-[-0.04em] text-pine" aria-hidden="true">
+            <li key={step.title} className="fade" style={delay(100 + i * 150)}>
+              <span
+                aria-hidden="true"
+                className="num block text-[5.5rem] leading-[0.9] font-extralight tracking-[-0.05em]"
+                style={delay(500 + i * 150)}
+              >
                 {i + 1}
               </span>
-              <span className="draw-line mt-6 block h-px bg-ink/25" aria-hidden="true" />
-              <h3 className="pt-5 text-lg font-medium">{step.title}</h3>
-              <p className="mt-2 max-w-[30ch] text-mute">{step.text}</p>
-            </Reveal>
+              <div className="draw mt-7 h-px bg-ink/25" style={delay(100 + i * 150)} />
+              <h3 className="mt-5 text-lg font-medium">{step.title}</h3>
+              <p className="mt-2 max-w-[30ch] text-mute-deep">{step.text}</p>
+            </li>
           ))}
         </ol>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -79,124 +95,124 @@ function Plans({ lang, d }: P) {
   });
 
   return (
-    <section id="plans" className={section}>
-      <div className={wrap}>
-        <div className="grid gap-6 md:grid-cols-12">
-          <Reveal as="h2" className={`${h2} md:col-span-5`}>{t.title}</Reveal>
-          <p className="max-w-[44ch] text-mute md:col-span-6 md:col-start-7 md:self-end">{t.lead}</p>
+    <Reveal as="section" id="plans">
+      <div className={`${wrap} ${pad}`}>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className={h2}><span className="mask"><span>{t.title}</span></span></h2>
+          <p className="fade max-w-[44ch] text-mute">{t.lead}</p>
         </div>
 
-        <ul className="mt-16 grid border-t border-line md:grid-cols-3">
+        <ul className="mt-16 grid gap-5 md:grid-cols-3">
           {plans.map((p, i) => {
             const item = t.items[p.id];
             return (
-              <Reveal
-                as="li"
-                key={p.id}
-                delay={i * 110}
-                className={`flex flex-col py-10 md:px-8 ${i > 0 ? "border-t border-line md:border-t-0 md:border-l" : "md:pl-0"} ${
-                  i === plans.length - 1 ? "md:pr-0" : ""
-                }`}
-              >
-                <h3 className="text-lg font-medium">{item.name}</h3>
-                <p className="mt-6 text-5xl font-extralight leading-none tracking-[-0.04em]">{fmt.format(p.price)}</p>
-                <p className="mt-2 text-sm text-mute">
-                  {p.months > 1 ? t.perMonth.replace("{price}", fmt.format(Math.round(p.price / p.months))) : " "}
-                </p>
-                <ul className="mt-8 flex-1 space-y-3 text-mute">
-                  {item.features.map((f) => (
-                    <li key={f} className="flex gap-3">
-                      <span className="mt-[0.7em] h-px w-3 shrink-0 bg-ink/40" aria-hidden="true" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={`/${lang}/sign-up?plan=${p.id}`}
-                  aria-label={t.chooseLabel.replace("{name}", item.name)}
-                  className="mt-10 self-start rounded-full border border-ink/25 px-6 py-2.5 font-medium transition-colors hover:border-pine hover:bg-pine hover:text-paper"
-                >
-                  {t.choose}
-                </Link>
-              </Reveal>
+              <li key={p.id} className="fade" style={delay(100 + i * 120)}>
+                <article className="lift flex h-full flex-col rounded-3xl border border-line p-9">
+                  <h3 className="text-lg font-medium">{item.name}</h3>
+                  <p className="mt-7 text-6xl leading-none font-extralight tracking-[-0.05em]">{fmt.format(p.price)}</p>
+                  <p className="mt-2.5 min-h-5 text-sm text-mute">
+                    {p.months > 1 ? t.perMonth.replace("{price}", fmt.format(Math.round(p.price / p.months))) : ""}
+                  </p>
+                  <ul className="mt-8 flex flex-1 flex-col gap-3 border-t border-line-soft pt-6 text-mute-deep">
+                    {item.features.map((f) => (
+                      <li key={f} className="flex items-baseline gap-3">
+                        <span aria-hidden="true" className="h-px w-3 flex-none -translate-y-1 bg-pine" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={`/${lang}/sign-up?plan=${p.id}`}
+                    aria-label={t.chooseLabel.replace("{name}", item.name)}
+                    className="btn mt-9 inline-flex min-h-12 items-center self-start rounded-full border border-ink/20 px-6 font-medium"
+                  >
+                    {t.choose}
+                  </Link>
+                </article>
+              </li>
             );
           })}
         </ul>
-        <p className="mt-6 text-sm text-mute">{t.note}</p>
+        <p className="mt-7 text-sm text-mute">{t.note}</p>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
 function About({ d }: { d: Dictionary }) {
   const t = d.about;
   return (
-    <section id="about" className={section}>
-      <div className={`${wrap} grid gap-14 md:grid-cols-12 md:items-end`}>
-        <Reveal className="relative aspect-[4/5] bg-paper-deep md:col-span-5">
-          <span className="absolute bottom-4 left-4 text-sm text-mute">{t.photo}</span>
-        </Reveal>
-        <Reveal delay={120} className="md:col-span-6 md:col-start-7">
-          <h2 className={h2}>{t.title}</h2>
-          <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-mute">{t.text}</p>
-        </Reveal>
-      </div>
-
-      <div className={`${wrap} mt-24`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h3 className="text-xl font-medium">{t.results}</h3>
-          <p className="text-mute">{t.resultsText}</p>
+    <Reveal as="section" id="about" className="border-t border-line">
+      <div className={`${wrap} ${pad} grid items-end gap-16 lg:grid-cols-2`}>
+        <div className="fade relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-br from-[#e3e6df] to-[#d7dbd3]">
+          <span className="absolute bottom-4 left-5 text-sm text-mute-deep">{t.photo}</span>
         </div>
-        <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
-            <Reveal as="li" key={i} delay={i * 80} className="relative aspect-square bg-paper-deep">
-              <span className="absolute bottom-3 left-3 text-sm text-mute">{t.resultSlot}</span>
-            </Reveal>
-          ))}
-        </ul>
+        <div>
+          <h2 className={h2}><span className="mask"><span>{t.title}</span></span></h2>
+          <p className="fade mt-7 max-w-[46ch] text-lg leading-relaxed text-mute md:text-[1.1875rem]" style={delay(150)}>
+            {t.text}
+          </p>
+          <div className="fade mt-12 grid grid-cols-2 gap-3" style={delay(300)}>
+            {[t.before, t.after].map((label, i) => (
+              <div key={label} className={`relative aspect-square rounded-2xl ${i ? "bg-[#dfe3dc]" : "bg-paper-deep"}`}>
+                <span className="absolute bottom-3 left-3.5 text-[13px] text-mute-deep">{label}</span>
+              </div>
+            ))}
+          </div>
+          <p className="fade mt-3.5 text-sm text-mute" style={delay(350)}>{t.resultsText}</p>
+        </div>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
 function Faq({ d }: { d: Dictionary }) {
   return (
-    <section id="faq" className={section}>
-      <div className={`${wrap} grid gap-12 md:grid-cols-12`}>
-        <Reveal as="h2" className={`${h2} md:col-span-5`}>{d.faq.title}</Reveal>
-        <div className="border-t border-line md:col-span-7">
+    <Reveal as="section" id="faq" className="border-t border-line">
+      <div className={`${wrap} ${pad} grid items-start gap-14 lg:grid-cols-2`}>
+        <h2 className={h2}><span className="mask"><span>{d.faq.title}</span></span></h2>
+        <div className="fade border-t border-line">
           {d.faq.items.map((item) => (
-            <details key={item.q} className="group border-b border-line">
-              <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-lg">
+            <details key={item.q} className="border-b border-line">
+              <summary className="flex min-h-11 items-center justify-between gap-6 py-6 text-[1.1875rem]">
                 {item.q}
-                <span
-                  aria-hidden="true"
-                  className="relative h-3.5 w-3.5 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-ink after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-ink after:transition-transform after:duration-300 group-open:after:scale-y-0"
-                />
+                <svg className="pl flex-none" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 1v14M1 8h14" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
               </summary>
-              <p className="max-w-[56ch] pb-7 text-mute">{item.a}</p>
+              <p className="max-w-[54ch] pb-7 text-mute">{item.a}</p>
             </details>
           ))}
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
 function Closing({ lang, d }: P) {
   return (
-    <section className={section}>
-      <div className={`${wrap} flex flex-col gap-10 md:flex-row md:items-end md:justify-between`}>
-        <Reveal as="h2" className="max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)] font-light leading-[1.05] tracking-[-0.03em] text-balance">
-          {d.closing.title}
-        </Reveal>
+    <Reveal as="section" className="relative overflow-hidden bg-pine text-paper">
+      <Dial
+        tone="paper"
+        className="absolute top-1/2 -right-44 h-[640px] w-[640px] -translate-y-1/2 opacity-20"
+      />
+      <div className={`${wrap} relative flex flex-wrap items-end justify-between gap-12 py-28 md:py-36`}>
+        <h2 aria-label={d.closing.title} className="max-w-[17ch] text-[clamp(2.4rem,5.2vw,4.5rem)] leading-[1.04] font-light tracking-[-0.04em]">
+          {d.closing.titleLines.map((line, i) => (
+            <span key={i} className="mask" aria-hidden="true">
+              <span style={delay(i * 120)}>{line}</span>
+            </span>
+          ))}
+        </h2>
         <Link
           href={`/${lang}/sign-up`}
-          className="self-start rounded-full bg-pine px-8 py-4 font-medium text-paper transition-colors hover:bg-pine-deep md:self-auto"
+          className="btn btn-light fade inline-flex min-h-15 items-center gap-3.5 rounded-full bg-paper px-8 text-[1.0625rem] font-medium text-ink"
+          style={delay(400)}
         >
           {d.closing.button}
+          <span aria-hidden="true" className="ln block h-px w-4 bg-current" />
         </Link>
       </div>
-    </section>
+    </Reveal>
   );
 }

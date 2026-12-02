@@ -21,10 +21,6 @@
     "lead": "One personal plan, one coach, and a check-in every week. Online, wherever you are.",
     "primary": "Start the questionnaire",
     "secondary": "See the plans",
-    "rulerLabel": "A 12-week program with a check-in every week",
-    "rulerStart": "Week 1",
-    "rulerEnd": "Week 12",
-    "rulerCaption": "A check-in every week. An adjustment after every check-in.",
     "cardLabel": "Example of an athlete's account",
     "cardWeek": "Week",
     "cardOf": "of 12",
@@ -35,7 +31,45 @@
       "Weekly check-in"
     ],
     "cardNext": "Next check-in: Monday",
-    "cardExample": "Example"
+    "cardExample": "Example",
+    "titleLines": [
+      "Training and",
+      "nutrition,",
+      "planned",
+      "around you."
+    ],
+    "spots": "Taking new athletes for January",
+    "cardToday": "Today",
+    "cardWorkout": "Upper body",
+    "exercises": [
+      [
+        "Bench press",
+        "4 × 8"
+      ],
+      [
+        "Barbell row",
+        "4 × 10"
+      ],
+      [
+        "Shoulder press",
+        "3 × 10"
+      ]
+    ],
+    "cardNutrition": "Nutrition today",
+    "macros": [
+      [
+        "Protein",
+        "160 g"
+      ],
+      [
+        "Carbs",
+        "250 g"
+      ],
+      [
+        "Fat",
+        "70 g"
+      ]
+    ]
   },
   "approach": {
     "title": "A few things, done right, done consistently.",
@@ -114,7 +148,9 @@
     "photo": "Photo",
     "results": "Results",
     "resultsText": "Before and after photos, shown only with each athlete's written consent.",
-    "resultSlot": "Before and after"
+    "resultSlot": "Before and after",
+    "before": "Before",
+    "after": "After"
   },
   "faq": {
     "title": "Questions",
@@ -139,7 +175,12 @@
   },
   "closing": {
     "title": "The first step is a ten-minute questionnaire.",
-    "button": "Start"
+    "button": "Start",
+    "titleLines": [
+      "The first step is",
+      "a ten-minute",
+      "questionnaire."
+    ]
   },
   "footer": {
     "contact": "Contact",

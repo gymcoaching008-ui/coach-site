@@ -2,16 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Dial } from "./dial";
 
 type HeroText = {
   title: string;
+  titleLines: string[];
   lead: string;
   primary: string;
   secondary: string;
-  rulerLabel: string;
-  rulerStart: string;
-  rulerEnd: string;
-  rulerCaption: string;
+  spots: string;
   cardLabel: string;
   cardWeek: string;
   cardOf: string;
@@ -19,24 +18,29 @@ type HeroText = {
   cardTasks: string[];
   cardNext: string;
   cardExample: string;
+  cardToday: string;
+  cardWorkout: string;
+  exercises: string[][];
+  cardNutrition: string;
+  macros: string[][];
 };
 
-// Example data for the card: twelve weekly weigh-ins, trending down.
-const weights = [84.0, 83.4, 83.1, 82.3, 81.9, 81.6, 80.8, 80.5, 79.9, 79.4, 79.1, 78.6];
+// Example data: twelve weekly weigh-ins, trending down.
+const WEIGHTS = [84.0, 83.4, 83.1, 82.3, 81.9, 81.6, 80.8, 80.5, 79.9, 79.4, 79.1, 78.6];
+const MACRO_FILL = [0.8, 0.62, 0.45];
 
-const START_DELAY = 900; // ms, after the headline has risen
-const DURATION = 2600; // ms, week 1 to week 12
-
+const START_DELAY = 1300; // ms: after the headline and cards have arrived
+const DURATION = 3000; // ms: week 1 to week 12
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export function Hero({ lang, t }: { lang: string; t: HeroText }) {
   const [p, setP] = useState(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const stageRef = useRef<HTMLDivElement>(null);
   const raf = useRef(0);
 
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  // Runs once, when the card is on screen: at load on desktop,
-  // or when the visitor scrolls to it on a phone.
+  // The week sequence runs once the cards are on screen
+  // (at load on desktop, on scroll on a phone).
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setP(1);
@@ -48,9 +52,9 @@ export function Hero({ lang, t }: { lang: string; t: HeroText }) {
       let start = 0;
       const tick = (now: number) => {
         if (!start) start = now;
-        const linear = Math.min(Math.max((now - start - delay) / DURATION, 0), 1);
-        setP(ease(linear));
-        if (linear < 1) raf.current = requestAnimationFrame(tick);
+        const lin = Math.min(Math.max((now - start - delay) / DURATION, 0), 1);
+        setP(ease(lin));
+        if (lin < 1) raf.current = requestAnimationFrame(tick);
       };
       raf.current = requestAnimationFrame(tick);
     };
@@ -61,172 +65,208 @@ export function Hero({ lang, t }: { lang: string; t: HeroText }) {
           run();
         }
       },
-      { threshold: 0.5 },
+      { threshold: 0.35 },
     );
-    if (cardRef.current) io.observe(cardRef.current);
+    if (stageRef.current) io.observe(stageRef.current);
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf.current);
     };
   }, []);
 
-  const words = t.title.split(" ");
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setTilt({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 });
+  };
 
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-32 pb-20 md:px-10 md:pt-44 md:pb-28">
-      <div className="grid gap-14 lg:grid-cols-12 lg:items-end lg:gap-10">
-        <div className="lg:col-span-7">
-          <h1
-            aria-label={t.title}
-            className="text-[clamp(2.75rem,6.6vw,5.4rem)] font-light leading-[1.04] tracking-[-0.035em]"
-          >
-            {words.map((word, i) => (
-              <span key={i} aria-hidden="true" className="-my-[0.12em] inline-block overflow-hidden py-[0.12em] align-bottom">
-                <span className="word-rise inline-block" style={{ animationDelay: `${120 + i * 70}ms` }}>
-                  {word}
+    <section className="hero relative overflow-hidden">
+      <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 pt-32 pb-24 md:px-8 md:pt-40 md:pb-32 lg:grid-cols-[1.12fr_1fr]">
+        <div className="relative z-10">
+          <p className="fade mb-8 flex items-center gap-2.5 text-sm text-mute" style={{ animationDelay: "100ms" }}>
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className="overflow-visible">
+              <circle className="ping" cx="5" cy="5" r="4" fill="var(--color-pine)" />
+              <circle cx="5" cy="5" r="4" fill="var(--color-pine)" />
+            </svg>
+            {t.spots}
+          </p>
+
+          <h1 aria-label={t.title} className="text-[clamp(2.9rem,5.6vw,4.75rem)] font-light leading-[1.02] tracking-[-0.04em]">
+            {t.titleLines.map((line, i) => (
+              <span key={i} className="mask" aria-hidden="true">
+                <span
+                  className={i === t.titleLines.length - 1 ? "text-pine" : undefined}
+                  style={{ animationDelay: `${150 + i * 120}ms` }}
+                >
+                  {line}
                 </span>
-                {i < words.length - 1 && " "}
               </span>
             ))}
           </h1>
 
-          <p className="fade-in mt-10 max-w-[40ch] text-lg text-mute md:text-xl md:leading-relaxed" style={{ animationDelay: "650ms" }}>
+          <p className="fade mt-10 max-w-[40ch] text-lg leading-relaxed text-mute md:text-[1.1875rem]" style={{ animationDelay: "750ms" }}>
             {t.lead}
           </p>
-          <div className="fade-in mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={{ animationDelay: "780ms" }}>
+
+          <div className="fade mt-10 flex flex-wrap items-center gap-7" style={{ animationDelay: "900ms" }}>
             <Link
               href={`/${lang}/sign-up`}
-              className="group inline-flex items-center gap-3 rounded-full bg-pine px-7 py-3.5 font-medium text-paper transition-colors hover:bg-pine-deep"
+              className="btn inline-flex min-h-14 items-center gap-3.5 rounded-full bg-pine px-7 font-medium text-paper"
             >
               {t.primary}
-              <span
-                aria-hidden="true"
-                className="h-px w-4 bg-paper/70 transition-all duration-300 group-hover:w-6 group-hover:bg-paper"
-              />
+              <span aria-hidden="true" className="ln block h-px w-4 bg-current" />
             </Link>
-            <a
-              href="#plans"
-              className="font-medium underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:decoration-ink"
-            >
+            <a href="#plans" className="link pb-0.5 font-medium">
               {t.secondary}
             </a>
           </div>
         </div>
 
-        <div ref={cardRef} className="fade-in lg:col-span-5" style={{ animationDelay: "500ms" }}>
-          <WeekCard t={t} p={p} />
+        <div
+          ref={stageRef}
+          onPointerMove={onMove}
+          onPointerLeave={() => setTilt({ x: 0, y: 0 })}
+          className="relative flex h-[540px] items-center justify-center sm:h-[600px]"
+        >
+          <div
+            aria-hidden="true"
+            className="breathe absolute h-[420px] w-[420px] rounded-full sm:h-[520px] sm:w-[520px]"
+            style={{ background: "radial-gradient(closest-side, rgb(46 74 60 / 0.13), rgb(46 74 60 / 0))" }}
+          />
+          <div className="dial-in absolute h-[440px] w-[440px] sm:h-[560px] sm:w-[560px]">
+            <Dial progress={p} className="h-full w-full" />
+          </div>
+
+          <WorkoutCard t={t} />
+          <NutritionCard t={t} />
+
+          <div className="card-main relative z-10 w-[300px] sm:w-[330px] lg:mr-20">
+            <WeekCard t={t} p={p} tilt={tilt} />
+          </div>
         </div>
       </div>
-
-      <WeekRuler t={t} p={p} />
     </section>
   );
 }
 
-function WeekCard({ t, p }: { t: HeroText; p: number }) {
-  const week = 1 + Math.round(p * 11);
-  const weight = weights[week - 1];
+const glass =
+  "rounded-[22px] border border-line-soft bg-white/70 p-5 shadow-[0_30px_60px_-36px_rgb(31_36_32/0.3)] backdrop-blur-md sm:p-[22px]";
 
-  // Sparkline geometry
-  const w = 260;
-  const h = 72;
-  const min = 78;
-  const max = 84.5;
-  const pts = weights.map((v, i) => [(i / 11) * w, h - ((v - min) / (max - min)) * h] as const);
-  const path = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-  const [cx, cy] = pts[week - 1];
-  const tasksDone = [0.3, 0.62, 0.97].filter((at) => p >= at).length;
+function WorkoutCard({ t }: { t: HeroText }) {
+  return (
+    <div aria-hidden="true" className={`card-a absolute top-2 left-0 w-[220px] sm:top-6 sm:w-[250px] ${glass}`}>
+      <p className="text-[13px] text-mute">{t.cardToday}</p>
+      <p className="mt-1 mb-4 text-[17px] font-medium">{t.cardWorkout}</p>
+      <div className="flex flex-col gap-2.5 text-sm">
+        {t.exercises.map(([name, sets]) => (
+          <div key={name} className="flex justify-between gap-3 border-t border-paper-deep pt-2.5">
+            <span>{name}</span>
+            <span className="text-mute tabular-nums">{sets}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function NutritionCard({ t }: { t: HeroText }) {
+  return (
+    <div aria-hidden="true" className={`card-b absolute right-0 bottom-0 z-20 hidden sm:block w-[210px] sm:bottom-6 sm:w-[236px] lg:-right-2 ${glass} bg-white/85`}>
+      <p className="text-[13px] text-mute">{t.cardNutrition}</p>
+      <p className="mt-1 mb-4 text-[28px] font-extralight tracking-[-0.03em] tabular-nums">
+        2.300 <span className="text-sm font-normal tracking-normal text-mute">kcal</span>
+      </p>
+      <div className="flex flex-col gap-2.5 text-[13px]">
+        {t.macros.map(([label, value], i) => (
+          <div key={label} className="flex flex-col gap-1.5">
+            <div className="flex justify-between">
+              <span>{label}</span>
+              <span className="text-mute">{value}</span>
+            </div>
+            <div className="h-[3px] overflow-hidden rounded-full bg-paper-deep">
+              <div
+                className="bar h-full origin-left rounded-full bg-pine"
+                style={{ transform: `scaleX(${MACRO_FILL[i]})`, animationDelay: `${1200 + i * 150}ms` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WeekCard({ t, p, tilt }: { t: HeroText; p: number; tilt: { x: number; y: number } }) {
+  const week = 1 + Math.round(p * 11);
+
+  const W = 280;
+  const H = 80;
+  const MIN = 78;
+  const MAX = 84.5;
+  const pts = WEIGHTS.map((v, i) => [(i / 11) * W, H - ((v - MIN) / (MAX - MIN)) * H] as const);
+  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+  const area = `${line} L${W} ${H} L0 ${H} Z`;
+  const head = p * 11;
+  const i0 = Math.floor(head);
+  const f = head - i0;
+  const a = pts[Math.min(i0, 11)];
+  const b = pts[Math.min(i0 + 1, 11)];
+  const dotX = a[0] + (b[0] - a[0]) * f;
+  const dotY = a[1] + (b[1] - a[1]) * f;
+  const done = [0.3, 0.62, 0.97].map((at) => p >= at);
+  const weight = WEIGHTS[week - 1].toFixed(1);
 
   return (
     <figure
       aria-label={t.cardLabel}
-      className="relative mx-auto max-w-sm rounded-[1.75rem] border border-line bg-white/70 p-7 shadow-[0_1px_0_rgb(31_36_32/0.04),0_24px_48px_-24px_rgb(31_36_32/0.18)] backdrop-blur lg:ml-auto"
+      className="tilt rounded-[28px] border border-line-soft bg-white p-7 shadow-[0_1px_0_rgb(31_36_32/0.04),0_50px_90px_-40px_rgb(31_36_32/0.35)] will-change-transform"
+      style={{ transform: `perspective(1200px) rotateY(${(tilt.x * 10).toFixed(2)}deg) rotateX(${(-tilt.y * 10).toFixed(2)}deg)` }}
     >
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-mute">{t.cardWeek}</p>
-          <p className="mt-1 text-5xl font-extralight leading-none tracking-[-0.04em] tabular-nums">
+          <p className="text-[13px] text-mute">{t.cardWeek}</p>
+          <p className="mt-1.5 text-[56px] leading-none font-extralight tracking-[-0.05em] tabular-nums">
             {week}
-            <span className="ml-2 text-base font-normal tracking-normal text-mute">{t.cardOf}</span>
+            <span className="ml-2 text-[15px] font-normal tracking-normal text-mute">{t.cardOf}</span>
           </p>
         </div>
-        <span className="rounded-full border border-line px-2.5 py-1 text-xs text-mute">{t.cardExample}</span>
+        <span className="rounded-full border border-line-soft px-2.5 py-1 text-xs text-mute">{t.cardExample}</span>
       </div>
 
-      <div className="mt-8">
-        <div className="flex items-baseline justify-between text-sm">
-          <span className="text-mute">{t.cardWeight}</span>
-          <span className="tabular-nums">{weight.toFixed(1)} kg</span>
-        </div>
-        <svg viewBox={`-6 -6 ${w + 12} ${h + 12}`} className="mt-3 w-full overflow-visible" aria-hidden="true">
-          <path d={path} fill="none" stroke="var(--color-line)" strokeWidth="1.25" />
-          <path
-            d={path}
-            fill="none"
-            stroke="var(--color-ink)"
-            strokeWidth="1.25"
-            pathLength={1}
-            strokeDasharray="1"
-            strokeDashoffset={1 - (week - 1) / 11}
-            style={{ transition: "stroke-dashoffset 220ms linear" }}
-          />
-          <circle cx={cx} cy={cy} r="4" fill="var(--color-pine)" style={{ transition: "cx 220ms linear, cy 220ms linear" }} />
-        </svg>
+      <div className="mt-7 flex justify-between text-sm">
+        <span className="text-mute">{t.cardWeight}</span>
+        <span className="tabular-nums">{weight} kg</span>
       </div>
+      <svg viewBox="-8 -8 296 96" aria-hidden="true" className="mt-2.5 block w-full overflow-visible">
+        <defs>
+          <linearGradient id="hero-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--color-pine)" stopOpacity="0.16" />
+            <stop offset="1" stopColor="var(--color-pine)" stopOpacity="0" />
+          </linearGradient>
+          <clipPath id="hero-reveal">
+            <rect x="-8" y="-8" width={dotX + 8} height="96" />
+          </clipPath>
+        </defs>
+        <path d={area} fill="url(#hero-area)" clipPath="url(#hero-reveal)" />
+        <path d={line} fill="none" stroke="var(--color-line-soft)" strokeWidth="1.25" />
+        <path d={line} fill="none" stroke="var(--color-ink)" strokeWidth="1.5" strokeLinejoin="round" clipPath="url(#hero-reveal)" />
+        <circle className="ping" cx={dotX} cy={dotY} r="4" fill="var(--color-pine)" />
+        <circle cx={dotX} cy={dotY} r="4.5" fill="var(--color-pine)" stroke="#fff" strokeWidth="2" />
+      </svg>
 
-      <ul className="mt-7 space-y-2.5 border-t border-line pt-6 text-[0.95rem]">
-        {t.cardTasks.map((task, i) => {
-          const done = i < tasksDone;
-          return (
-            <li key={task} className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className={`flex h-[18px] w-[18px] items-center justify-center rounded-full border transition-colors duration-300 ${
-                  done ? "border-pine bg-pine" : "border-line"
-                }`}
-              >
-                <svg width="10" height="10" viewBox="0 0 10 10" className={`transition-opacity duration-300 ${done ? "opacity-100" : "opacity-0"}`}>
-                  <path d="M2 5.2l2 2L8 3" fill="none" stroke="var(--color-paper)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <span className={done ? "text-ink" : "text-mute"}>{task}</span>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="mt-6 text-sm text-mute">{t.cardNext}</p>
-    </figure>
-  );
-}
-
-function WeekRuler({ t, p }: { t: HeroText; p: number }) {
-  return (
-    <figure className="fade-in mt-24 md:mt-28" style={{ animationDelay: "800ms" }} aria-label={t.rulerLabel}>
-      <div className="relative h-10" aria-hidden="true">
-        <div className="absolute inset-x-0 top-1/2 h-px bg-line" />
-        <div className="absolute inset-x-0 top-1/2 h-px origin-left bg-ink" style={{ transform: `scaleX(${p})` }} />
-        {Array.from({ length: 12 }, (_, i) => {
-          const reached = p * 11 >= i - 0.001;
-          return (
-            <span
-              key={i}
-              className={`absolute top-1/2 w-px -translate-y-1/2 transition-colors duration-300 ${i === 0 || i === 11 ? "h-6" : "h-2.5"} ${
-                reached ? "bg-ink" : "bg-ink/25"
-              }`}
-              style={{ left: `${(i / 11) * 100}%` }}
-            />
-          );
-        })}
-        <span
-          className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine ring-4 ring-paper"
-          style={{ left: `${p * 100}%` }}
-        />
+      <div className="mt-6 flex flex-col gap-3 border-t border-paper-deep pt-5 text-[15px]">
+        {t.cardTasks.map((task, i) => (
+          <div key={task} className={`tk flex items-center gap-3 ${done[i] ? "on" : ""}`}>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <circle className="c" cx="10" cy="10" r="9" strokeWidth="1" />
+              <path d="M6 10.4l2.6 2.6L14 7.4" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{task}</span>
+          </div>
+        ))}
       </div>
-      <div className="mt-3 flex justify-between text-sm text-mute" aria-hidden="true">
-        <span>{t.rulerStart}</span>
-        <span>{t.rulerEnd}</span>
-      </div>
-      <figcaption className="mt-8 max-w-[40ch] text-mute">{t.rulerCaption}</figcaption>
+      <p className="mt-5 text-[13px] text-mute">{t.cardNext}</p>
     </figure>
   );
 }
