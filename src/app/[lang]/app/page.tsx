@@ -28,7 +28,8 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/app">) 
 
 async function AccountHome({ lang, d }: { lang: Locale; d: Dictionary }) {
   const profile = await getCurrentProfile(lang);
-  if (profile.status === "registered" && profile.role !== "admin") redirect(`/${lang}/app/quiz`);
+  if (profile.role === "admin") redirect(`/${lang}/admin`);
+  if (profile.status === "registered") redirect(`/${lang}/app/quiz`);
 
   const t = d.app;
   const firstName = profile.full_name.split(" ")[0] || "";
@@ -63,9 +64,7 @@ async function AccountHome({ lang, d }: { lang: Locale; d: Dictionary }) {
         </StatusCard>
       )}
 
-      {profile.role === "admin" && profile.status === "registered" && (
-        <StatusCard title="Coach account" text="The coach dashboard arrives in phase 4." />
-      )}
+
     </div>
   );
 }

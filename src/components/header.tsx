@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import type { Locale } from "@/content/locales";
 import { brand } from "@/content/site";
 
@@ -23,11 +23,9 @@ type Nav = {
 };
 
 export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const onScroll = () => {
       const h = document.documentElement;
@@ -40,7 +38,11 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
   }, []);
 
   const other: Locale = lang === "el" ? "en" : "el";
-  const otherPath = pathname.replace(/^\/(el|en)(?=\/|$)/, `/${other}`);
+  const langLink = (className: string) => (
+    <Suspense fallback={<LangLink href={`/${other}`} other={other} label={nav.switchLanguage} aria={nav.switchLanguageLabel} className={className} />}>
+      <LangLinkLive lang={lang} other={other} label={nav.switchLanguage} aria={nav.switchLanguageLabel} className={className} />
+    </Suspense>
+  );
 
   const links = [
     { href: `/${lang}#plans`, label: nav.plans },
@@ -75,14 +77,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-6 text-[0.95rem] md:ml-0">
-          <Link
-            href={otherPath}
-            hrefLang={other}
-            aria-label={nav.switchLanguageLabel}
-            className="link hidden text-mute hover:text-ink sm:block"
-          >
-            {nav.switchLanguage}
-          </Link>
+          {langLink("link hidden text-mute hover:text-ink sm:block")}
           <Link href={`/${lang}/sign-in`} className="link hidden text-mute hover:text-ink sm:block">
             {nav.signIn}
           </Link>
@@ -117,6 +112,10 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
         style={{ transform: `scaleX(${progress})` }}
       />
 
+      <Suspense fallback={null}>
+        <CloseOnNavigate onNavigate={() => setOpen(false)} />
+      </Suspense>
+
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="px-6 pb-8 pt-2 md:hidden">
           <ul>
@@ -130,12 +129,31 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
           </ul>
           <div className="mt-6 flex gap-8 text-mute">
             <Link href={`/${lang}/sign-in`}>{nav.signIn}</Link>
-            <Link href={otherPath} hrefLang={other} aria-label={nav.switchLanguageLabel}>
-              {nav.switchLanguage}
-            </Link>
+            {langLink("")}
           </div>
         </nav>
       )}
     </header>
   );
+}
+
+// These read the current address, so the header renders them inside <Suspense>.
+function LangLinkLive({ lang, other, label, aria, className }: { lang: Locale; other: Locale; label: string; aria: string; className: string }) {
+  const pathname = usePathname();
+  const href = pathname.replace(new RegExp(`^/${lang}(?=/|$)`), `/${other}`);
+  return <LangLink href={href} other={other} label={label} aria={aria} className={className} />;
+}
+
+function LangLink({ href, other, label, aria, className }: { href: string; other: Locale; label: string; aria: string; className: string }) {
+  return (
+    <Link href={href} hrefLang={other} aria-label={aria} className={className}>
+      {label}
+    </Link>
+  );
+}
+
+function CloseOnNavigate({ onNavigate }: { onNavigate: () => void }) {
+  const pathname = usePathname();
+  useEffect(() => onNavigate(), [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
 }

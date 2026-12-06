@@ -188,8 +188,8 @@ export const quizSteps: Step[] = [
     id: "health",
     title: { en: "Health", el: "Υγεία" },
     questions: [
-      { id: "heart", type: "yesno", label: { en: "Has a doctor ever told you that you have a heart condition or high blood pressure?", el: "Σου έχει πει ποτέ γιατρός ότι έχεις καρδιοπάθεια ή υψηλή πίεση;" }, optional: true },
-      { id: "chest_pain", type: "yesno", label: { en: "Do you get chest pain, dizziness or faint during or after exercise?", el: "Νιώθεις πόνο στο στήθος, ζάλη ή λιποθυμία κατά ή μετά την άσκηση;" }, optional: true },
+      { id: "heart", type: "yesno", label: { en: "Has a doctor ever told you that you have a heart condition or high blood pressure?", el: "Σου έχει πει ποτέ γιατρός ότι έχεις καρδιοπάθεια ή υψηλή πίεση;" } },
+      { id: "chest_pain", type: "yesno", label: { en: "Do you get chest pain, dizziness or faint during or after exercise?", el: "Νιώθεις πόνο στο στήθος, ζάλη ή λιποθυμία κατά ή μετά την άσκηση;" } },
       {
         id: "pregnancy",
         type: "radio",

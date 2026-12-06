@@ -415,5 +415,139 @@
     "error": "Your answers couldn't be sent. Check your connection and try again; nothing you typed is lost.",
     "yes": "Yes",
     "no": "No"
+  },
+  "admin": {
+    "meta": "Coach dashboard",
+    "nav": {
+      "overview": "Overview",
+      "leads": "Leads",
+      "athletes": "Athletes",
+      "payments": "Payments"
+    },
+    "loading": "Loading…",
+    "notAdmin": "This area is for the coach only.",
+    "overview": {
+      "title": "Today",
+      "stats": {
+        "active": "Active athletes",
+        "pending": "Waiting for a call",
+        "newLeads": "New questionnaires",
+        "unreplied": "Check-ins to answer"
+      },
+      "newLeads": "New questionnaires",
+      "endingSoon": "Plans ending in the next 7 days",
+      "unreplied": "Check-ins waiting for a reply",
+      "noProgram": "Active, but no published program",
+      "empty": "Nothing here. Well done.",
+      "ends": "ends {date}",
+      "ended": "ended {date}",
+      "sent": "sent {date}"
+    },
+    "leadStatus": {
+      "new": "New",
+      "contacted": "Called",
+      "client": "Client",
+      "declined": "Declined"
+    },
+    "status": {
+      "registered": "Signed up, no quiz yet",
+      "pending": "Waiting for a call",
+      "active": "Active",
+      "expired": "Expired"
+    },
+    "leads": {
+      "title": "Leads",
+      "lead": "Everyone who has sent the questionnaire. Update the status after each call.",
+      "name": "Name",
+      "goal": "Goal",
+      "plan": "Plan of interest",
+      "date": "Sent",
+      "status": "Status",
+      "notes": "Notes",
+      "save": "Save",
+      "open": "Open profile",
+      "empty": "No questionnaires yet."
+    },
+    "athletes": {
+      "title": "Athletes",
+      "search": "Search by name or email",
+      "all": "All",
+      "name": "Name",
+      "status": "Status",
+      "plan": "Plan",
+      "ends": "Ends",
+      "lastCheckIn": "Last check-in",
+      "none": "—",
+      "empty": "No athletes match."
+    },
+    "profile": {
+      "back": "All athletes",
+      "tabs": {
+        "overview": "Overview",
+        "answers": "Answers",
+        "payments": "Payments",
+        "program": "Program",
+        "checkins": "Check-ins",
+        "notes": "Notes"
+      },
+      "email": "Email",
+      "language": "Language",
+      "joined": "Signed up",
+      "plan": "Plan",
+      "period": "Period",
+      "status": "Status",
+      "changeStatus": "Change status",
+      "saveStatus": "Save status",
+      "checklistTitle": "Onboarding checklist",
+      "renewalTitle": "Renewal",
+      "checklist": {
+        "call_done": "Call done",
+        "plan_agreed": "Plan agreed",
+        "payment_received": "Payment received",
+        "program_published": "Program published",
+        "first_checkin_reviewed": "First check-in reviewed",
+        "reminder_sent": "Renewal reminder sent",
+        "renewed": "Renewed"
+      },
+      "autoTicked": "Ticked automatically when you record a payment or publish the program.",
+      "noAnswers": "No questionnaire yet.",
+      "recordPayment": "Record a payment",
+      "amount": "Amount (€)",
+      "paidOn": "Paid on",
+      "method": "Method",
+      "methodHint": "Bank transfer, Revolut, cash…",
+      "note": "Note",
+      "record": "Record payment",
+      "recordHint": "Recording a payment activates the athlete. If they are already active, the new period starts when the current one ends.",
+      "history": "Payment history",
+      "noPayments": "No payments yet.",
+      "programHint": "Write the program as plain text. Line breaks are kept. The athlete sees it once you publish.",
+      "training": "Training",
+      "nutrition": "Nutrition",
+      "supplements": "Supplements",
+      "published": "Published: the athlete can see it",
+      "saveProgram": "Save program",
+      "noCheckins": "No check-ins yet.",
+      "weight": "Weight",
+      "reply": "Your reply",
+      "sendReply": "Send reply",
+      "replied": "Replied {date}",
+      "notesHint": "Private. The athlete never sees these notes.",
+      "saveNotes": "Save notes",
+      "saved": "Saved."
+    },
+    "payments": {
+      "title": "Payments",
+      "due": "Due to renew",
+      "dueHint": "Active plans ending in the next 14 days, and plans that ended in the last 30.",
+      "ledger": "All payments",
+      "athlete": "Athlete",
+      "plan": "Plan",
+      "amount": "Amount",
+      "date": "Date",
+      "method": "Method",
+      "total": "Total",
+      "empty": "No payments yet."
+    }
   }
 }

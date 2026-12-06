@@ -2,7 +2,7 @@
 
 Public site, client area and admin dashboard for an online coach. Built from the Coach Site Blueprint.
 
-Status: **phase 3 of 5** done. Public site (English default, Greek at /el), real accounts with Supabase (sign-up with email confirmation, sign-in, password reset, sign-out), the questionnaire, and the waiting page. Text in [square brackets] is placeholder content.
+Status: **phase 4 of 5** done (coach dashboard at /admin). Public site (English default, Greek at /el), real accounts with Supabase (sign-up with email confirmation, sign-in, password reset, sign-out), the questionnaire, and the waiting page. Text in [square brackets] is placeholder content.
 
 ## Supabase
 
