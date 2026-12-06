@@ -9,7 +9,13 @@ Status: **phase 6** done (program builder, PDF export, site content editing at /
 - Project: `coach-site` (London, eu-west-2). Schema and security rules: `supabase/migrations/`.
 - Every table has row-level security; clients see only their own rows, and only the coach (role `admin`) can change status, plans, payments and programs.
 - Status flow: `registered` (signed up) -> `pending` (quiz sent) -> `active` (coach records a payment) -> expired after `ends_on`.
-- Make the coach an admin once he has signed up: `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'COACH EMAIL');`
+- Make the coach an admin once he has signed up: `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'COACH EMAIL');
+```
+
+Or add the email to `private.coach_invites`: the account becomes coach automatically once its email is confirmed. gymcoaching008@gmail.com is already invited.
+
+```sql
+insert into private.coach_invites values ('someone@example.com');`
 - Environment variables (local `.env.local`, and in Vercel): see `.env.example`.
 - Before launch: custom SMTP (for example Resend) so emails reach every client; the built-in sender only emails Supabase team members.
 
