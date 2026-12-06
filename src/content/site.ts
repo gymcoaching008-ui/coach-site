@@ -2,13 +2,12 @@
 // so the coach can edit them from the admin dashboard.
 
 export const brand = {
-  name: "coach.",
-  fullName: "Coach",
-  email: "hello@example.com",
-  social: [
-    { name: "Instagram", href: "https://instagram.com/" },
-    { name: "YouTube", href: "https://youtube.com/" },
-  ],
+  name: "statharas.",
+  fullName: "Stathis Statharas",
+  email: "hello@statharas.com",
+  // Add his real profiles here, e.g. { name: "Instagram", href: "https://instagram.com/HANDLE" }.
+  // Empty = no social links shown (better than links to Instagram's home page).
+  social: [] as { name: string; href: string }[],
 };
 
 export type PlanId = "month" | "quarter" | "half";

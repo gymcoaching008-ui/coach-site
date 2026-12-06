@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@react-pdf/renderer"],
   outputFileTracingIncludes: {
     "/api/program-pdf": ["./src/assets/fonts/**/*"],
+    "/[lang]/opengraph-image": ["./src/assets/fonts/**/*"],
   },
   partialPrefetching: true,
   turbopack: {

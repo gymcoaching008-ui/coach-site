@@ -15,9 +15,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
   return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://statharas.com"),
     title: dict.meta.title,
     description: dict.meta.description,
     alternates: { languages: { el: "/el", en: "/en", "x-default": "/el" } },
+    openGraph: { siteName: "Stathis Statharas", locale: lang === "el" ? "el_GR" : "en_GB", type: "website" },
   };
 }
 

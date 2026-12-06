@@ -4,7 +4,7 @@ import { brand } from "@/content/site";
 
 type Props = {
   lang: Locale;
-  footer: { contact: string; privacy: string; rights: string };
+  footer: { contact: string; privacy: string; terms: string; rights: string };
   nav: { plans: string; results: string; about: string; contact: string };
 };
 
@@ -29,7 +29,7 @@ export async function Footer({ lang, footer, nav }: Props) {
           <p className="text-ink">{footer.contact}</p>
           <a href={`mailto:${brand.email}`} className={tap}>{brand.email}</a>
         </div>
-        <ul className="flex gap-6 md:col-span-4 md:justify-end">
+        <ul className="flex gap-6 md:col-span-4 md:justify-end" hidden={brand.social.length === 0}>
           {brand.social.map((s) => (
             <li key={s.name}>
               <a href={s.href} className={tap} rel="noopener noreferrer" target="_blank">{s.name}</a>
@@ -38,7 +38,10 @@ export async function Footer({ lang, footer, nav }: Props) {
         </ul>
         <div className="flex flex-col border-t border-line pt-4 text-sm sm:flex-row sm:items-center sm:justify-between md:col-span-12">
           <p>© {year} {brand.fullName}. {footer.rights}</p>
-          <Link href={`/${lang}/privacy`} className={tap}>{footer.privacy}</Link>
+          <span className="flex gap-6">
+            <Link href={`/${lang}/terms`} className={tap}>{footer.terms}</Link>
+            <Link href={`/${lang}/privacy`} className={tap}>{footer.privacy}</Link>
+          </span>
         </div>
       </div>
     </footer>

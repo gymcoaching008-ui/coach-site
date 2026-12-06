@@ -108,19 +108,19 @@ async function Plans({ lang, d }: P) {
             const item = p;
             return (
               <li key={p.id} className="fade" style={delay(100 + i * 120)}>
-                <article className={`lift flex h-full flex-col rounded-3xl border p-9 ${p.featured ? "border-pine/50 bg-white/60" : "border-line"}`}>
+                <article className={`lift flex h-full flex-col rounded-3xl border p-9 ${p.featured ? "border-pine bg-pine text-paper shadow-[0_24px_60px_-28px_rgba(46,74,60,0.6)] md:-my-3 md:py-12" : "border-line"}`}>
                   <h3 className="flex flex-wrap items-center justify-between gap-3 text-lg font-medium">
                     {item.name}
-                    {p.featured && <span className="rounded-full bg-pine px-3 py-1 text-xs font-normal text-paper">{t.featured}</span>}
+                    {p.featured && <span className="rounded-full bg-paper px-3 py-1 text-xs font-medium text-pine">{t.featured}</span>}
                   </h3>
                   <p className="mt-7 text-6xl leading-none font-extralight tracking-[-0.05em]">{fmt.format(p.price)}</p>
-                  <p className="mt-2.5 min-h-5 text-sm text-mute">
+                  <p className={`mt-2.5 min-h-5 text-sm ${p.featured ? "text-paper/75" : "text-mute"}`}>
                     {p.months > 1 ? t.perMonth.replace("{price}", fmt.format(Math.round(p.price / p.months))) : ""}
                   </p>
-                  <ul className="mt-8 flex flex-1 flex-col gap-3 border-t border-line-soft pt-6 text-mute-deep">
+                  <ul className={`mt-8 flex flex-1 flex-col gap-3 border-t pt-6 ${p.featured ? "border-paper/20 text-paper/90" : "border-line-soft text-mute-deep"}`}>
                     {item.features.map((f) => (
                       <li key={f} className="flex items-baseline gap-3">
-                        <span aria-hidden="true" className="h-px w-3 flex-none -translate-y-1 bg-pine" />
+                        <span aria-hidden="true" className={`h-px w-3 flex-none -translate-y-1 ${p.featured ? "bg-paper" : "bg-pine"}`} />
                         {f}
                       </li>
                     ))}
@@ -128,7 +128,7 @@ async function Plans({ lang, d }: P) {
                   <Link
                     href={`/${lang}/sign-up?plan=${p.id}`}
                     aria-label={t.chooseLabel.replace("{name}", item.name)}
-                    className="btn mt-9 inline-flex min-h-12 items-center self-start rounded-full border border-ink/20 px-6 font-medium"
+                    className={`btn mt-9 inline-flex min-h-12 items-center self-start rounded-full px-6 font-medium ${p.featured ? "bg-paper text-pine" : "border border-ink/20"}`}
                   >
                     {t.choose}
                   </Link>
@@ -138,6 +138,18 @@ async function Plans({ lang, d }: P) {
           })}
         </ul>
         <p className="mt-7 text-sm text-mute">{t.note}</p>
+
+        <div className="fade mt-14 border-t border-line pt-10" style={delay(300)}>
+          <h3 className="text-lg font-medium">{t.nextTitle}</h3>
+          <ol className="mt-6 grid gap-6 md:grid-cols-3">
+            {t.next.map((step, i) => (
+              <li key={step} className="flex gap-4">
+                <span aria-hidden="true" className="grid h-9 w-9 flex-none place-items-center rounded-full border border-pine text-sm text-pine tabular-nums">{i + 1}</span>
+                <span className="pt-1.5 text-mute-deep">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </Reveal>
   );

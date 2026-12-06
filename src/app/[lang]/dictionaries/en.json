@@ -148,7 +148,13 @@
     "choose": "Choose",
     "chooseLabel": "Choose the {name} plan",
     "note": "Prices in euros, VAT included. You pay after our call.",
-    "featured": "Most chosen"
+    "featured": "Most chosen",
+    "nextTitle": "What happens after you choose",
+    "next": [
+      "You create an account and answer the questionnaire.",
+      "We talk and agree on the plan. No commitment before that.",
+      "You pay outside the site and start with your program."
+    ]
   },
   "about": {
     "title": "The coach",
@@ -193,7 +199,8 @@
   "footer": {
     "contact": "Contact",
     "privacy": "Privacy",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "terms": "Terms"
   },
   "aboutPage": {
     "meta": "The coach",
@@ -807,5 +814,80 @@
     "addResult": "+ Add a result",
     "draft": "Draft",
     "live": "Live"
+  },
+  "termsPage": {
+    "meta": "Terms of coaching",
+    "title": "Terms of coaching",
+    "draft": "Draft. Must be reviewed by a lawyer before taking clients. Anything in [brackets] needs filling in.",
+    "updated": "Last updated: [date]",
+    "sections": [
+      {
+        "title": "Who we are",
+        "text": [
+          "The service is provided by Stathis Statharas, [professional status, tax number, address]. Contact: hello@statharas.com."
+        ]
+      },
+      {
+        "title": "The service",
+        "text": [
+          "Online training and nutrition coaching: a program, weekly check-ins and communication through this website, depending on the plan agreed.",
+          "The service is for adults (18+)."
+        ]
+      },
+      {
+        "title": "Health",
+        "text": [
+          "Coaching is educational and is not medical advice, diagnosis or treatment.",
+          "Before starting, consult a doctor, especially if you have a medical condition, an injury, are pregnant, or take medication. Stop exercising and get medical help if you feel pain, dizziness or shortness of breath.",
+          "You agree to answer honestly about your health in the questionnaire and in check-ins."
+        ]
+      },
+      {
+        "title": "Plans and payment",
+        "text": [
+          "Prices are shown on the Plans page. Payment happens outside the website, after we have talked and agreed. A plan starts on the day payment is confirmed and lasts the number of months it states.",
+          "Plans do not renew automatically. You will get a reminder before your plan ends."
+        ]
+      },
+      {
+        "title": "Cancellation and refunds",
+        "text": [
+          "[Write your policy, e.g.: You can cancel within 14 days of payment if you have not yet received your program. Once the program has been delivered, the current month is not refunded.]",
+          "[Lawyer to confirm what applies to the right of withdrawal for distance services.]"
+        ]
+      },
+      {
+        "title": "Your part",
+        "text": [
+          "Results depend on your consistency with training, nutrition, sleep and check-ins. No specific result is promised within a specific time.",
+          "Keep your login details safe and do not share your account."
+        ]
+      },
+      {
+        "title": "Your program",
+        "text": [
+          "Your program and materials are for your personal use. Reselling or publishing them is not allowed."
+        ]
+      },
+      {
+        "title": "Data",
+        "text": [
+          "How we use and protect your data, including progress photos, is described in the Privacy policy."
+        ]
+      },
+      {
+        "title": "Liability",
+        "text": [
+          "[Lawyer to word the limitation of liability under Greek law.]"
+        ]
+      },
+      {
+        "title": "Changes and law",
+        "text": [
+          "We may update these terms. The date of the last change is shown at the top of this page.",
+          "Greek law applies. [Competent courts: ...]"
+        ]
+      }
+    ]
   }
 }
