@@ -1,14 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { locales, defaultLocale } from "@/content/locales";
 
-function preferredLocale(request: NextRequest) {
-  const header = request.headers.get("accept-language") ?? "";
-  const wanted = header
-    .split(",")
-    .map((part) => part.split(";")[0].trim().slice(0, 2).toLowerCase());
-  return wanted.find((code) => (locales as readonly string[]).includes(code)) ?? defaultLocale;
-}
-
+// Any address without a language goes to the default language (English).
+// Visitors switch to Greek with the language link in the header.
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasLocale = locales.some(
@@ -16,7 +10,7 @@ export function proxy(request: NextRequest) {
   );
   if (hasLocale) return;
 
-  request.nextUrl.pathname = `/${preferredLocale(request)}${pathname}`;
+  request.nextUrl.pathname = `/${defaultLocale}${pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 

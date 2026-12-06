@@ -1,5 +1,5 @@
-export const locales = ["el", "en"] as const;
-export const defaultLocale = "el";
+export const locales = ["en", "el"] as const;
+export const defaultLocale = "en";
 export type Locale = (typeof locales)[number];
 
 export const hasLocale = (value: string): value is Locale =>

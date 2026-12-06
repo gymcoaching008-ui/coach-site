@@ -36,5 +36,5 @@ Needs Node 20 or newer.
 ## Notes
 
 - Next.js 16 with cache components. Read `node_modules/next/dist/docs/` before changing routing or caching; several APIs differ from older versions.
-- Languages use Next's built-in dictionary pattern rather than next-intl.
+- Languages use Next's built-in dictionary pattern rather than next-intl. English is the default; `/` redirects to `/en`.
 - One typeface, Commissioner, self-hosted from npm, with full Greek support.
