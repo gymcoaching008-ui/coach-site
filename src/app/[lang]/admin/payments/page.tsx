@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Skeleton } from "@/components/skeleton";
 import { getPlanNames } from "@/lib/site-content";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -16,7 +17,7 @@ export default async function PaymentsPage({ params }: PageProps<"/[lang]/admin/
   if (!hasLocale(lang)) notFound();
   const d = await getDictionary(lang);
   return (
-    <Suspense fallback={<p className="text-mute">{d.admin.loading}</p>}>
+    <Suspense fallback={<Skeleton label={d.admin.loading} variant="list" />}>
       <Payments lang={lang} d={d} />
     </Suspense>
   );

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Skeleton } from "@/components/skeleton";
 import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/content/locales";
 import { getDictionary, type Dictionary } from "../../dictionaries";
@@ -17,7 +18,7 @@ export default async function SitePage({ params }: PageProps<"/[lang]/admin/site
   if (!hasLocale(lang)) notFound();
   const d = await getDictionary(lang);
   return (
-    <Suspense fallback={<p className="text-mute">{d.admin.loading}</p>}>
+    <Suspense fallback={<Skeleton label={d.admin.loading} variant="form" />}>
       <Site lang={lang} d={d} />
     </Suspense>
   );

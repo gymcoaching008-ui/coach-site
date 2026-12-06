@@ -61,7 +61,30 @@ export function AthleteTable({ lang, rows, t, statusLabels }: { lang: string; ro
         </label>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-3xl border border-line bg-white/60">
+      {/* Phones: one card per athlete, no sideways scrolling */}
+      <ul className="mt-6 flex flex-col gap-3 md:hidden">
+        {shown.map((r) => (
+          <li key={r.id}>
+            <Link href={`/${lang}/admin/athletes/${r.id}`} className="block rounded-2xl border border-line bg-white/70 p-4 transition-colors active:bg-white">
+              <span className="flex items-start justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block truncate font-medium">{r.name || r.email}</span>
+                  <span className="block truncate text-sm text-mute">{r.email}</span>
+                </span>
+                <Badge tone={r.status}>{statusLabels[r.status]}</Badge>
+              </span>
+              <span className="mt-3 grid grid-cols-3 gap-2 text-sm">
+                <span><span className="block text-mute">{t.plan}</span>{r.plan || t.none}</span>
+                <span><span className="block text-mute">{t.ends}</span><span className={`tabular-nums ${r.endsSoon ? "text-danger" : ""}`}>{r.ends || t.none}</span></span>
+                <span><span className="block text-mute">{t.lastCheckIn}</span><span className="tabular-nums">{r.lastCheckIn || t.none}</span></span>
+              </span>
+            </Link>
+          </li>
+        ))}
+        {shown.length === 0 && <li className="py-6 text-mute">{t.empty}</li>}
+      </ul>
+
+      <div className="mt-6 hidden overflow-x-auto rounded-3xl border border-line bg-white/60 md:block">
         <table className="w-full min-w-[720px] text-left text-[0.95rem]">
           <thead className="border-b border-line text-sm text-mute">
             <tr>

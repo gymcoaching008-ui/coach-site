@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Skeleton } from "@/components/skeleton";
 import { ProgramView } from "@/components/program-view";
 import { getPlanNames } from "@/lib/site-content";
 import { isEmptyProgram, pruneProgram, toProgram } from "@/content/program";
@@ -23,7 +24,7 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/app">) 
 
   return (
     <section className="mx-auto min-h-[70dvh] max-w-[880px] px-6 pt-32 pb-24 md:px-8 md:pt-40">
-      <Suspense fallback={<p className="text-mute">{d.app.loading}</p>}>
+      <Suspense fallback={<Skeleton label={d.app.loading} variant="list" />}>
         <AccountHome lang={lang} d={d} />
       </Suspense>
     </section>

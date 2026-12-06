@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Skeleton } from "@/components/skeleton";
 import { getPlanNames } from "@/lib/site-content";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -19,7 +20,7 @@ type Tab = (typeof TABS)[number];
 
 export default function AthletePage({ params, searchParams }: PageProps<"/[lang]/admin/athletes/[id]">) {
   return (
-    <Suspense fallback={<p className="text-mute">…</p>}>
+    <Suspense fallback={<Skeleton label="Φόρτωση… / Loading…" variant="profile" />}>
       <Athlete params={params} searchParams={searchParams} />
     </Suspense>
   );

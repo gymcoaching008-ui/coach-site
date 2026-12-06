@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Skeleton } from "@/components/skeleton";
 import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/content/locales";
 import { getDictionary, type Dictionary } from "../../dictionaries";
@@ -18,7 +19,7 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/app/acc
   const d = await getDictionary(lang);
   return (
     <section className="mx-auto min-h-[70dvh] max-w-[880px] px-6 pt-28 pb-24 md:px-8 md:pt-32">
-      <Suspense fallback={<p className="text-mute">{d.app.loading}</p>}>
+      <Suspense fallback={<Skeleton label={d.app.loading} variant="form" />}>
         <Account lang={lang} d={d} />
       </Suspense>
     </section>

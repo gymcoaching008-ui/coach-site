@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Skeleton } from "@/components/skeleton";
 import { notFound, redirect } from "next/navigation";
 import { hasLocale, type Locale } from "@/content/locales";
 import { getDictionary, type Dictionary } from "../../dictionaries";
@@ -22,7 +23,7 @@ export default async function QuizPage({ params }: PageProps<"/[lang]/app/quiz">
       </h1>
       <p className="fade mt-5 max-w-[52ch] text-mute" style={{ animationDelay: "250ms" }}>{d.quiz.lead}</p>
       <div className="fade mt-12" style={{ animationDelay: "380ms" }}>
-        <Suspense fallback={<p className="text-mute">{d.app.loading}</p>}>
+        <Suspense fallback={<Skeleton label={d.app.loading} variant="form" />}>
           <QuizGate lang={lang} d={d} />
         </Suspense>
       </div>

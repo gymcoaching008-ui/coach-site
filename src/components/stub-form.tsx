@@ -152,7 +152,6 @@ export function StubForm({
                   type="button"
                   onClick={() => setReveal((r) => !r)}
                   aria-controls={id}
-                  aria-pressed={reveal}
                   className="-my-3 -mr-2 inline-flex min-h-11 items-center px-2 text-sm text-mute underline-offset-4 hover:text-ink hover:underline"
                 >
                   {reveal ? messages.hidePassword : messages.showPassword}
