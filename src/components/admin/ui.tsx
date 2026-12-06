@@ -16,7 +16,7 @@ const tones: Record<string, string> = {
   active: "bg-[#e3eee6] text-pine",
   pending: "bg-[#f6ecdf] text-[#6b4a26]",
   registered: "bg-paper-deep text-mute-deep",
-  expired: "bg-[#f3e4e0] text-[#7a2e1d]",
+  expired: "bg-[#f3e4e0] text-danger-deep",
   new: "bg-[#f6ecdf] text-[#6b4a26]",
   contacted: "bg-[#e6ecf3] text-[#2b4766]",
   client: "bg-[#e3eee6] text-pine",

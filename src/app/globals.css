@@ -17,6 +17,12 @@
   --color-pine: #2e4a3c;
   --color-pine-deep: #233a2f;
 
+  /* Errors: one clay red, used for field messages and alert boxes */
+  --color-danger: #a3412b;
+  --color-danger-deep: #7a2e1d;
+  --color-danger-soft: #f8ebe7;
+  --color-danger-line: #e3b9ae;
+
   --font-sans: "Commissioner Variable", system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
