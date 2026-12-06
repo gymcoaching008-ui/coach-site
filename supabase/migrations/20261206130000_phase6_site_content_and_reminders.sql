@@ -151,3 +151,7 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.plan_names() from public;
 grant execute on function public.plan_names() to anon, authenticated;
+
+-- (applied separately as site_media_admin_select) Storage only deletes files the caller can select.
+create policy site_media_admin_select on storage.objects for select to authenticated
+  using (bucket_id = 'site-media' and (select private.is_admin()));

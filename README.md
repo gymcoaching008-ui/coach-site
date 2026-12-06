@@ -2,7 +2,7 @@
 
 Public site, client area and admin dashboard for an online coach. Built from the Coach Site Blueprint.
 
-Status: **phase 5 of 5** done. Athletes send weekly check-ins (weight, measurements, notes, up to 3 private photos), see their history with the coach's replies, a weight chart and account settings; the coach sees photos, the chart and deletion requests in each athlete's profile. Coach dashboard at /admin. Public site (English default, Greek at /el), real accounts with Supabase (sign-up with email confirmation, sign-in, password reset, sign-out), the questionnaire, and the waiting page. Text in [square brackets] is placeholder content.
+Status: **phase 6** done (program builder, PDF export, site content editing at /admin/site, emails, Google sign-in). Earlier: phase 5 done. Athletes send weekly check-ins (weight, measurements, notes, up to 3 private photos), see their history with the coach's replies, a weight chart and account settings; the coach sees photos, the chart and deletion requests in each athlete's profile. Coach dashboard at /admin. Public site (English default, Greek at /el), real accounts with Supabase (sign-up with email confirmation, sign-in, password reset, sign-out), the questionnaire, and the waiting page. Text in [square brackets] is placeholder content.
 
 ## Supabase
 
