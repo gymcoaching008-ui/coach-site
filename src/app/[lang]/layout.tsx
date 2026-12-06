@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    alternates: { languages: { el: "/el", en: "/en" } },
+    alternates: { languages: { el: "/el", en: "/en", "x-default": "/el" } },
   };
 }
 

@@ -13,7 +13,7 @@ import { ProgramPdf, addPageNumbers } from "@/lib/program-pdf";
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const raw = url.searchParams.get("lang") ?? "";
-  const lang = hasLocale(raw) ? raw : "en";
+  const lang = hasLocale(raw) ? raw : "el";
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const me = claims?.claims?.sub;

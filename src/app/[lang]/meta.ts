@@ -13,6 +13,6 @@ export async function pageMeta(
   const d = await getDictionary(lang);
   return {
     title: `${pick(d)} | coach.`,
-    alternates: { languages: { el: `/el${path}`, en: `/en${path}` } },
+    alternates: { languages: { el: `/el${path}`, en: `/en${path}`, "x-default": `/el${path}` } },
   };
 }

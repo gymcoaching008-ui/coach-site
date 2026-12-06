@@ -33,5 +33,5 @@ export async function GET(request: NextRequest) {
 
 // Only allow redirects to our own language-prefixed pages.
 function safeNext(value: string | null) {
-  return value && /^\/(en|el)(\/[\w\-/]*)?$/.test(value) ? value : "/en/app";
+  return value && /^\/(en|el)(\/[\w\-/]*)?$/.test(value) ? value : "/el/app";
 }

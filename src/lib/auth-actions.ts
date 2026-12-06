@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 // Results are message keys; the form shows them in the visitor's language.
 export type FormResult = { error?: string; notice?: string } | null;
 
-const langOf = (fd: FormData) => (fd.get("lang") === "el" ? "el" : "en");
+const langOf = (fd: FormData) => (fd.get("lang") === "en" ? "en" : "el");
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 

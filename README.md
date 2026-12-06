@@ -2,7 +2,7 @@
 
 Public site, client area and admin dashboard for an online coach. Built from the Coach Site Blueprint.
 
-Status: **phase 6** done (program builder, PDF export, site content editing at /admin/site, emails, Google sign-in). Earlier: phase 5 done. Athletes send weekly check-ins (weight, measurements, notes, up to 3 private photos), see their history with the coach's replies, a weight chart and account settings; the coach sees photos, the chart and deletion requests in each athlete's profile. Coach dashboard at /admin. Public site (English default, Greek at /el), real accounts with Supabase (sign-up with email confirmation, sign-in, password reset, sign-out), the questionnaire, and the waiting page. Text in [square brackets] is placeholder content.
+Status: **phase 6** done (program builder, PDF export, site content editing at /admin/site, emails, Google sign-in). Earlier: phase 5 done. Athletes send weekly check-ins (weight, measurements, notes, up to 3 private photos), see their history with the coach's replies, a weight chart and account settings; the coach sees photos, the chart and deletion requests in each athlete's profile. Coach dashboard at /admin. Public site (Greek default, Greek at /el), real accounts with Supabase (sign-up with email confirmation, sign-in, password reset, sign-out), the questionnaire, and the waiting page. Text in [square brackets] is placeholder content.
 
 ## Supabase
 
@@ -51,5 +51,5 @@ Needs Node 20 or newer.
 ## Notes
 
 - Next.js 16 with cache components. Read `node_modules/next/dist/docs/` before changing routing or caching; several APIs differ from older versions.
-- Languages use Next's built-in dictionary pattern rather than next-intl. English is the default; `/` redirects to `/en`.
+- Languages use Next's built-in dictionary pattern rather than next-intl. Greek default; `/` redirects to `/en`.
 - One typeface, Commissioner, self-hosted from npm, with full Greek support.

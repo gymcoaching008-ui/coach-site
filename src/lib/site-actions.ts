@@ -6,7 +6,7 @@ import { requireAdmin } from "@/lib/admin";
 // Saving anything here refreshes the public pages (they are cached with the "site" tag).
 
 async function coach() {
-  const { supabase } = await requireAdmin("en");
+  const { supabase } = await requireAdmin("el");
   return supabase;
 }
 const s = (fd: FormData, k: string, max = 3000) => String(fd.get(k) ?? "").trim().slice(0, max);
