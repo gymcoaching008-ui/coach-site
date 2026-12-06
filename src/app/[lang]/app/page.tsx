@@ -8,6 +8,7 @@ import { getCurrentProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { quizSteps, answerLabel } from "@/content/quiz";
 import { SignOutButton } from "@/components/sign-out-button";
+import { AthleteShell } from "@/components/athlete/athlete-shell";
 
 export const generateMetadata = ({ params }: PageProps<"/[lang]/app">) =>
   pageMeta(params, (d) => d.app.meta, "/app");
@@ -37,6 +38,24 @@ async function AccountHome({ lang, d }: { lang: Locale; d: Dictionary }) {
     new Intl.DateTimeFormat(lang === "el" ? "el-GR" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
   const planName = profile.plan_id ? (d.plans.items as Record<string, { name: string }>)[profile.plan_id]?.name ?? profile.plan_id : "";
 
+  if (profile.status === "active" || profile.status === "expired") {
+    return (
+      <AthleteShell lang={lang} hello={t.hello.replace("{name}", firstName)} signOut={t.signOut} labels={d.appNav}>
+        <div className="hero">
+          {profile.status === "active" && <CheckInDue lang={lang} d={d} userId={profile.id} />}
+          {profile.status === "expired" && (
+            <StatusCard title={t.expiredTitle} text={t.expiredText}>
+              <Link href={`/${lang}/contact`} className="btn mt-8 inline-flex min-h-12 items-center rounded-full bg-pine px-6 font-medium text-paper">
+                {t.contact}
+              </Link>
+            </StatusCard>
+          )}
+          <ActiveHome lang={lang} d={d} userId={profile.id} planLine={profile.ends_on ? t.activeDates.replace("{plan}", planName).replace("{end}", fmt(profile.ends_on)) : ""} />
+        </div>
+      </AthleteShell>
+    );
+  }
+
   return (
     <div className="hero">
       <div className="fade flex flex-wrap items-center justify-between gap-4">
@@ -46,17 +65,9 @@ async function AccountHome({ lang, d }: { lang: Locale; d: Dictionary }) {
 
       {profile.status === "pending" && <Waiting lang={lang} d={d} userId={profile.id} />}
 
-      {profile.status === "active" && (
-        <ActiveHome lang={lang} d={d} userId={profile.id} planLine={profile.ends_on ? t.activeDates.replace("{plan}", planName).replace("{end}", fmt(profile.ends_on)) : ""} />
-      )}
 
-      {profile.status === "expired" && (
-        <StatusCard title={t.expiredTitle} text={t.expiredText}>
-          <Link href={`/${lang}/contact`} className="btn mt-8 inline-flex min-h-12 items-center rounded-full bg-pine px-6 font-medium text-paper">
-            {t.contact}
-          </Link>
-        </StatusCard>
-      )}
+
+
 
 
     </div>
@@ -187,6 +198,45 @@ async function ActiveHome({ lang, d, userId, planLine }: { lang: Locale; d: Dict
         {t.questions}{" "}
         <Link href={`/${lang}/contact`} className="link text-ink">{d.app.contact}</Link>
       </p>
+    </div>
+  );
+}
+
+async function CheckInDue({ lang, d, userId }: { lang: Locale; d: Dictionary; userId: string }) {
+  const t = d.checkin;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("check_ins")
+    .select("checked_on, coach_reply, replied_at")
+    .eq("user_id", userId)
+    .order("checked_on", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const days = data ? Math.floor((Date.now() - new Date(`${data.checked_on}T12:00:00Z`).getTime()) / 86400000) : null;
+  const due = days === null || days >= 6;
+  const fmt = (iso: string) => new Intl.DateTimeFormat(lang === "el" ? "el-GR" : "en-GB", { day: "numeric", month: "long" }).format(new Date(`${iso}T12:00:00Z`));
+
+  return (
+    <div className="fade flex flex-col gap-4" style={{ animationDelay: "100ms" }}>
+      {due ? (
+        <div className="flex flex-col gap-4 rounded-3xl bg-pine p-6 text-paper sm:flex-row sm:items-center sm:justify-between md:p-7">
+          <div>
+            <p className="text-xl font-light tracking-[-0.01em]">{t.dueTitle}</p>
+            <p className="mt-1 text-paper/80">{days === null ? t.dueFirst : t.dueText.replace("{days}", String(days))}</p>
+          </div>
+          <Link href={`/${lang}/app/check-ins`} className="btn btn-light inline-flex min-h-12 shrink-0 items-center self-start rounded-full bg-paper px-6 font-medium text-ink sm:self-auto">
+            {t.dueButton}
+          </Link>
+        </div>
+      ) : (
+        <p className="rounded-2xl bg-[#e3eee6] px-5 py-3.5 text-pine">{t.doneThisWeek.replace("{date}", fmt(data!.checked_on))}</p>
+      )}
+      {data?.coach_reply && (
+        <Link href={`/${lang}/app/check-ins`} className="group block rounded-3xl border border-line bg-white/60 p-6 transition-colors hover:border-pine">
+          <p className="text-sm font-medium text-pine">{t.coachReply}</p>
+          <p className="mt-1 line-clamp-3 whitespace-pre-line">{data.coach_reply}</p>
+        </Link>
+      )}
     </div>
   );
 }

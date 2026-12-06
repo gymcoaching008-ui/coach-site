@@ -23,7 +23,7 @@ export default async function AthletesPage({ params }: PageProps<"/[lang]/admin/
 async function Athletes({ lang, d }: { lang: Locale; d: Dictionary }) {
   const { supabase } = await requireAdmin(lang);
   const [{ data: profiles }, { data: checkIns }] = await Promise.all([
-    supabase.from("profiles").select("id, full_name, email, status, plan_id, ends_on").eq("role", "client").order("created_at", { ascending: false }),
+    supabase.from("profiles").select("id, full_name, email, status, plan_id, ends_on, deletion_requested_at").eq("role", "client").order("created_at", { ascending: false }),
     supabase.from("check_ins").select("user_id, checked_on").order("checked_on", { ascending: false }),
   ]);
 

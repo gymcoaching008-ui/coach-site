@@ -8,6 +8,8 @@ import { setStatus, toggleChecklist, recordPayment, saveProgram, replyCheckIn, s
 import { quizSteps, answerLabel } from "@/content/quiz";
 import { Badge, Panel, field, label } from "@/components/admin/ui";
 import { SaveButton } from "@/components/admin/save-button";
+import { signedPhotoUrls, type CheckIn } from "@/lib/athlete";
+import { ProgressView } from "@/components/athlete/progress-view";
 
 const TABS = ["overview", "answers", "payments", "program", "checkins", "notes"] as const;
 type Tab = (typeof TABS)[number];
@@ -31,7 +33,7 @@ async function Athlete({ params, searchParams }: Pick<PageProps<"/[lang]/admin/a
 
   const { data: p } = await supabase
     .from("profiles")
-    .select("id, full_name, email, status, plan_id, starts_on, ends_on, locale, created_at")
+    .select("id, full_name, email, status, plan_id, starts_on, ends_on, locale, created_at, deletion_requested_at")
     .eq("id", id)
     .maybeSingle();
   if (!p) notFound();
@@ -55,6 +57,12 @@ async function Athlete({ params, searchParams }: Pick<PageProps<"/[lang]/admin/a
         {p.plan_id && ` · ${plans[p.plan_id]?.name ?? p.plan_id}`}
         {p.ends_on && ` · ${fmtDate(lang, p.starts_on)} – ${fmtDate(lang, p.ends_on)}`}
       </p>
+
+      {p.deletion_requested_at && (
+        <p role="alert" className="fade mt-5 inline-flex rounded-2xl border border-[#e3b9ae] bg-[#f8ebe7] px-4 py-3 text-[0.95rem] text-[#7a2e1d]" style={{ animationDelay: "250ms" }}>
+          {d.adminExtra.deletionRequested.replace("{date}", fmtDate(lang, p.deletion_requested_at))}
+        </p>
+      )}
 
       <nav aria-label={t.tabs.overview} className="fade -mx-6 mt-8 overflow-x-auto px-6 md:mx-0 md:px-0" style={{ animationDelay: "300ms" }}>
         <ul className="flex min-w-max gap-2">
@@ -88,7 +96,7 @@ async function Athlete({ params, searchParams }: Pick<PageProps<"/[lang]/admin/a
 }
 
 type SB = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
-type P = { id: string; full_name: string; email: string; status: string; plan_id: string | null; starts_on: string | null; ends_on: string | null; locale: string; created_at: string };
+type P = { id: string; full_name: string; email: string; status: string; plan_id: string | null; starts_on: string | null; ends_on: string | null; locale: string; created_at: string; deletion_requested_at: string | null };
 
 async function OverviewTab({ lang, d, p, status, supabase }: { lang: Locale; d: Dictionary; p: P; status: string; supabase: SB }) {
   const t = d.admin.profile;
@@ -98,7 +106,13 @@ async function OverviewTab({ lang, d, p, status, supabase }: { lang: Locale; d: 
   const renewal = ["reminder_sent", "renewed"] as const;
   const done = onboarding.filter((k) => checklist[k]).length;
 
+  const { data: checks } = await supabase
+    .from("check_ins")
+    .select("id, checked_on, weight_kg, measurements, notes, photo_paths, coach_reply, replied_at")
+    .eq("user_id", p.id)
+    .order("checked_on");
   return (
+    <div className="flex flex-col gap-5">
     <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
       <Panel title={`${t.checklistTitle}`} count={undefined}>
         <div className="mb-4 h-[3px] overflow-hidden rounded-full bg-paper-deep" aria-hidden="true">
@@ -151,6 +165,10 @@ async function OverviewTab({ lang, d, p, status, supabase }: { lang: Locale; d: 
           </form>
         </Panel>
       </div>
+    </div>
+    {(checks?.length ?? 0) > 0 && (
+      <ProgressView lang={lang} d={d} items={(checks ?? []) as CheckIn[]} pair={[]} compact />
+    )}
     </div>
   );
 }
@@ -299,10 +317,11 @@ async function CheckInsTab({ lang, d, id, supabase }: { lang: Locale; d: Diction
   const t = d.admin.profile;
   const { data } = await supabase
     .from("check_ins")
-    .select("id, checked_on, weight_kg, measurements, notes, coach_reply, replied_at")
+    .select("id, checked_on, weight_kg, measurements, notes, photo_paths, coach_reply, replied_at")
     .eq("user_id", id)
     .order("checked_on", { ascending: false });
   if (!data?.length) return <p className="text-mute">{t.noCheckins}</p>;
+  const urls = await signedPhotoUrls(supabase, data.flatMap((c) => (c.photo_paths as string[]) ?? []));
   return (
     <ul className="flex flex-col gap-4">
       {data.map((c) => (
@@ -311,7 +330,24 @@ async function CheckInsTab({ lang, d, id, supabase }: { lang: Locale; d: Diction
             <p className="text-lg font-medium">{fmtDate(lang, c.checked_on)}</p>
             {c.weight_kg != null && <p className="tabular-nums">{t.weight}: {String(c.weight_kg).replace(".", lang === "el" ? "," : ".")} kg</p>}
           </div>
+          {Object.keys((c.measurements as Record<string, number>) ?? {}).length > 0 && (
+            <p className="mt-2 text-sm text-mute">
+              {Object.entries(c.measurements as Record<string, number>).map(([k, v]) => `${(d.checkin.measurements as Record<string, string>)[k] ?? k} ${Number(v).toLocaleString(lang === "el" ? "el-GR" : "en-GB")} cm`).join(" · ")}
+            </p>
+          )}
           {c.notes && <p className="mt-3 whitespace-pre-line text-mute-deep">{c.notes}</p>}
+          {(c.photo_paths as string[])?.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-3">
+              {(c.photo_paths as string[]).map((ph) =>
+                urls.get(ph) ? (
+                  <a key={ph} href={urls.get(ph)} target="_blank" rel="noopener noreferrer" className="block h-40 w-30 overflow-hidden rounded-2xl bg-paper-deep">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={urls.get(ph)} alt={d.adminExtra.photos} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+                  </a>
+                ) : null,
+              )}
+            </div>
+          )}
           {c.coach_reply ? (
             <div className="mt-5 rounded-2xl bg-paper-deep p-4">
               <p className="text-sm text-mute">{t.replied.replace("{date}", fmtDate(lang, c.replied_at))}</p>
