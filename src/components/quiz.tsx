@@ -167,13 +167,13 @@ export function Quiz({ lang, userId, t }: { lang: Lang; userId: string; t: QuizT
                 {after}
               </span>
             </label>
-            {errors.consent && <p id="consent-error" className="mt-2 text-sm text-[#a3412b]">{errors.consent}</p>}
+            {errors.consent && <p id="consent-error" className="mt-2 text-sm text-danger">{errors.consent}</p>}
           </div>
         )}
       </div>
 
       {sendError && (
-        <p role="alert" className="mt-8 rounded-2xl border border-[#e3b9ae] bg-[#f8ebe7] px-4 py-3.5 text-[0.95rem] text-[#7a2e1d]">
+        <p role="alert" className="mt-8 rounded-2xl border border-danger-line bg-danger-soft px-4 py-3.5 text-[0.95rem] text-danger-deep">
           {t.error}
         </p>
       )}
@@ -218,7 +218,7 @@ function QuestionField({
 }) {
   const id = useId();
   const errId = `${id}-error`;
-  const border = error ? "border-[#a3412b]" : "border-line";
+  const border = error ? "border-danger" : "border-line";
   const label = (
     <>
       {q.label[lang]}
@@ -257,7 +257,7 @@ function QuestionField({
             );
           })}
         </div>
-        {error && <p id={errId} className="mt-2 text-sm text-[#a3412b]">{error}</p>}
+        {error && <p id={errId} className="mt-2 text-sm text-danger">{error}</p>}
       </fieldset>
     );
   }
@@ -311,7 +311,7 @@ function QuestionField({
           )}
         </div>
       )}
-      {error && <p id={errId} className="mt-2 text-sm text-[#a3412b]">{error}</p>}
+      {error && <p id={errId} className="mt-2 text-sm text-danger">{error}</p>}
     </div>
   );
 }

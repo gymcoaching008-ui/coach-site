@@ -51,7 +51,7 @@ export function ResultPhoto({ name, label, initialPath, publicBase, t }: { name:
           <button type="button" className="rounded-full px-3 py-1.5 text-mute hover:text-ink" onClick={() => setPath("")}>{t.removePhoto}</button>
         )}
       </div>
-      {failed && <p role="alert" className="mt-2 text-sm text-[#7a2e1d]">{t.uploadFailed}</p>}
+      {failed && <p role="alert" className="mt-2 text-sm text-danger-deep">{t.uploadFailed}</p>}
     </div>
   );
 }

@@ -15,6 +15,8 @@
     "skip": "Skip to content",
     "switchLanguage": "ΕΛ",
     "switchLanguageLabel": "Αλλαγή σε ελληνικά",
+    "mainLabel": "Main navigation",
+    "mobileLabel": "Mobile navigation",
     "results": "Results",
     "contact": "Contact",
     "home": "Home",
@@ -438,6 +440,7 @@
   "admin": {
     "meta": "Coach dashboard",
     "nav": {
+      "label": "Coach dashboard",
       "overview": "Overview",
       "leads": "Leads",
       "athletes": "Athletes",

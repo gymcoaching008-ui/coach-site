@@ -21,6 +21,8 @@ type Nav = {
   skip: string;
   switchLanguage: string;
   switchLanguageLabel: string;
+  mainLabel: string;
+  mobileLabel: string;
 };
 
 export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
@@ -66,7 +68,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
           {brand.name}
         </Link>
 
-        <nav aria-label="Main" className="hidden flex-1 md:block">
+        <nav aria-label={nav.mainLabel} className="hidden flex-1 md:block">
           <ul className="flex gap-8 text-[0.95rem] text-mute">
             {links.map((l) => (
               <li key={l.href}>
@@ -102,7 +104,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
           )}
           <button
             type="button"
-            className="-mr-2 p-2 md:hidden"
+            className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -135,7 +137,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
       </Suspense>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="px-6 pb-8 pt-2 md:hidden">
+        <nav id="mobile-menu" aria-label={nav.mobileLabel} className="px-6 pb-8 pt-2 md:hidden">
           <ul>
             {links.map((l) => (
               <li key={l.href} className="border-b border-line">
@@ -145,9 +147,13 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex gap-8 text-mute">
-            {!signedIn && <Link href={`/${lang}/sign-in`}>{nav.signIn}</Link>}
-            {langLink("")}
+          <div className="mt-4 flex gap-8 text-mute">
+            {!signedIn && (
+              <Link href={`/${lang}/sign-in`} className="inline-flex min-h-11 items-center hover:text-ink">
+                {nav.signIn}
+              </Link>
+            )}
+            {langLink("inline-flex min-h-11 items-center hover:text-ink")}
           </div>
         </nav>
       )}

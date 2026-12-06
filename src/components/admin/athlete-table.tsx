@@ -81,7 +81,7 @@ export function AthleteTable({ lang, rows, t, statusLabels }: { lang: string; ro
                 </td>
                 <td className="px-5 py-3.5"><Badge tone={r.status}>{statusLabels[r.status]}</Badge></td>
                 <td className="px-5 py-3.5">{r.plan || t.none}</td>
-                <td className={`px-5 py-3.5 tabular-nums ${r.endsSoon ? "text-[#a3412b]" : ""}`}>{r.ends || t.none}</td>
+                <td className={`px-5 py-3.5 tabular-nums ${r.endsSoon ? "text-danger" : ""}`}>{r.ends || t.none}</td>
                 <td className="px-5 py-3.5 tabular-nums">{r.lastCheckIn || t.none}</td>
               </tr>
             ))}

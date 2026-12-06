@@ -12,7 +12,7 @@ const btn = "btn inline-flex min-h-12 items-center rounded-full bg-pine px-6 fon
 function Result({ r, ok, errors }: { r: AccountResult; ok: Record<string, string>; errors: Errors }) {
   if (!r) return <p role="status" className="sr-only" />;
   if (r.ok) return <p role="status" className="text-sm text-pine">✓ {ok[r.ok]}</p>;
-  return <p role="alert" className="text-sm text-[#a3412b]">{errors[r.error as keyof Errors] ?? errors.generic}</p>;
+  return <p role="alert" className="text-sm text-danger">{errors[r.error as keyof Errors] ?? errors.generic}</p>;
 }
 
 export function AccountForms({ name, locale, t, errors }: { name: string; locale: "en" | "el"; t: T; errors: Errors }) {

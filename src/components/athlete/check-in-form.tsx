@@ -148,7 +148,7 @@ export function CheckInForm({ userId, today, t }: { userId: string; today: strin
       </fieldset>
 
       {message && (
-        <p role={message.kind === "error" ? "alert" : "status"} className={`rounded-2xl px-4 py-3.5 text-[0.95rem] ${message.kind === "ok" ? "bg-[#e3eee6] text-pine" : "border border-[#e3b9ae] bg-[#f8ebe7] text-[#7a2e1d]"}`}>
+        <p role={message.kind === "error" ? "alert" : "status"} className={`rounded-2xl px-4 py-3.5 text-[0.95rem] ${message.kind === "ok" ? "bg-[#e3eee6] text-pine" : "border border-danger-line bg-danger-soft text-danger-deep"}`}>
           {message.text}
         </p>
       )}

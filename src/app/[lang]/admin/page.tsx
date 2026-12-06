@@ -146,7 +146,7 @@ function Row({ href, name, detail, meta, urgent }: { href: string; name: string;
           <span className="block truncate font-medium group-hover:text-pine">{name}</span>
           {detail && <span className="block truncate text-sm text-mute">{detail}</span>}
         </span>
-        {meta && <span className={`shrink-0 text-sm tabular-nums ${urgent ? "text-[#a3412b]" : "text-mute"}`}>{meta}</span>}
+        {meta && <span className={`shrink-0 text-sm tabular-nums ${urgent ? "text-danger" : "text-mute"}`}>{meta}</span>}
       </Link>
     </li>
   );

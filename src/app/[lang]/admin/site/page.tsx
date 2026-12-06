@@ -26,7 +26,7 @@ export default async function SitePage({ params }: PageProps<"/[lang]/admin/site
 const card = "rounded-3xl border border-line bg-white/60 p-5 md:p-7";
 const h2 = "text-2xl font-light tracking-[-0.02em]";
 const check = "flex min-h-11 cursor-pointer items-center gap-3";
-const del = "rounded-full px-4 py-2 text-sm text-mute transition-colors hover:bg-[#f8ebe7] hover:text-[#7a2e1d]";
+const del = "rounded-full px-4 py-2 text-sm text-mute transition-colors hover:bg-danger-soft hover:text-danger-deep";
 const add = "min-h-11 rounded-full border border-dashed border-line px-5 text-[0.95rem] text-mute-deep transition-colors hover:border-pine hover:text-pine";
 
 async function Site({ lang, d }: { lang: Locale; d: Dictionary }) {

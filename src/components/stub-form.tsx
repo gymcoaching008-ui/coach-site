@@ -120,7 +120,7 @@ export function StubForm({
         const id = `${formId}-${f.name}`;
         const err = errors[f.name];
         const errId = `${id}-error`;
-        const border = err ? "border-[#a3412b]" : "border-line";
+        const border = err ? "border-danger" : "border-line";
 
         if (f.type === "checkbox") {
           return (
@@ -138,7 +138,7 @@ export function StubForm({
                 />
                 <span>{f.label}</span>
               </label>
-              {err && <p id={errId} className="mt-1.5 text-sm text-[#a3412b]">{err}</p>}
+              {err && <p id={errId} className="mt-1.5 text-sm text-danger">{err}</p>}
             </div>
           );
         }
@@ -151,7 +151,9 @@ export function StubForm({
                 <button
                   type="button"
                   onClick={() => setReveal((r) => !r)}
-                  className="text-sm text-mute underline-offset-4 hover:text-ink hover:underline"
+                  aria-controls={id}
+                  aria-pressed={reveal}
+                  className="-my-3 -mr-2 inline-flex min-h-11 items-center px-2 text-sm text-mute underline-offset-4 hover:text-ink hover:underline"
                 >
                   {reveal ? messages.hidePassword : messages.showPassword}
                 </button>
@@ -185,13 +187,13 @@ export function StubForm({
             {f.type === "password" && f.hint && !err && (
               <p id={`${id}-hint`} className="mt-1.5 text-sm text-mute">{f.hint}</p>
             )}
-            {err && <p id={errId} className="mt-1.5 text-sm text-[#a3412b]">{err}</p>}
+            {err && <p id={errId} className="mt-1.5 text-sm text-danger">{err}</p>}
           </div>
         );
       })}
 
       {serverError && (
-        <p role="alert" className="rounded-2xl border border-[#e3b9ae] bg-[#f8ebe7] px-4 py-3.5 text-[0.95rem] text-[#7a2e1d]">
+        <p role="alert" className="rounded-2xl border border-danger-line bg-danger-soft px-4 py-3.5 text-[0.95rem] text-danger-deep">
           {serverError}
         </p>
       )}

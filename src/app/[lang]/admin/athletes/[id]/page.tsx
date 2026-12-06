@@ -62,7 +62,7 @@ async function Athlete({ params, searchParams }: Pick<PageProps<"/[lang]/admin/a
       </p>
 
       {p.deletion_requested_at && (
-        <p role="alert" className="fade mt-5 inline-flex rounded-2xl border border-[#e3b9ae] bg-[#f8ebe7] px-4 py-3 text-[0.95rem] text-[#7a2e1d]" style={{ animationDelay: "250ms" }}>
+        <p role="alert" className="fade mt-5 inline-flex rounded-2xl border border-danger-line bg-danger-soft px-4 py-3 text-[0.95rem] text-danger-deep" style={{ animationDelay: "250ms" }}>
           {d.adminExtra.deletionRequested.replace("{date}", fmtDate(lang, p.deletion_requested_at))}
         </p>
       )}
@@ -214,7 +214,7 @@ async function AnswersTab({ lang, d, id, supabase }: { lang: Locale; d: Dictiona
                 return (
                   <div key={q.id} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] sm:gap-5">
                     <dt className="text-sm text-mute">{q.label[lang]}</dt>
-                    <dd className={`text-[0.95rem] whitespace-pre-line ${flag ? "font-medium text-[#a3412b]" : ""}`}>{answerLabel(q, answers[q.id], lang, yesNo)}</dd>
+                    <dd className={`text-[0.95rem] whitespace-pre-line ${flag ? "font-medium text-danger" : ""}`}>{answerLabel(q, answers[q.id], lang, yesNo)}</dd>
                   </div>
                 );
               })}

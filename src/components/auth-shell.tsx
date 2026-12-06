@@ -21,6 +21,16 @@ export function AuthShell({
     <div className="hero grid min-h-dvh lg:grid-cols-[1fr_minmax(0,0.85fr)]">
       <div className="flex items-center justify-center px-6 pt-28 pb-16 md:px-10 lg:pt-32">
         <div className="w-full max-w-[440px]">
+          {activeStep !== undefined && (
+            <ol className="fade mb-6 flex gap-1.5 lg:hidden" aria-label={panelTitle}>
+              {steps.map((s, i) => (
+                <li key={s} className="flex-1" aria-current={i === activeStep ? "step" : undefined}>
+                  <span aria-hidden="true" className={`block h-1 rounded-full ${i <= activeStep ? "bg-pine" : "bg-line"}`} />
+                  <span className={i === activeStep ? "mt-2 block text-sm text-ink" : "sr-only"}>{s}</span>
+                </li>
+              ))}
+            </ol>
+          )}
           <h1 className="text-[clamp(2.25rem,4.4vw,3.25rem)] leading-[1.06] font-light tracking-[-0.035em]">
             <span className="mask">
               <span style={{ animationDelay: "100ms" }}>{title}</span>

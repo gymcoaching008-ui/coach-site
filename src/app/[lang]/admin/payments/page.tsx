@@ -63,7 +63,7 @@ async function Payments({ lang, d }: { lang: Locale; d: Dictionary }) {
                         <span className="block font-medium group-hover:text-pine">{p.full_name}</span>
                         <span className="block text-sm text-mute">{p.plan_id ? planNames[p.plan_id] ?? p.plan_id : ""}</span>
                       </span>
-                      <span className={`text-sm tabular-nums ${late ? "text-[#a3412b]" : "text-mute"}`}>
+                      <span className={`text-sm tabular-nums ${late ? "text-danger" : "text-mute"}`}>
                         {(late ? d.admin.overview.ended : d.admin.overview.ends).replace("{date}", fmtDate(lang, p.ends_on))}
                       </span>
                     </Link>
