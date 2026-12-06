@@ -11,10 +11,14 @@ export type PublicPlan = { id: string; name: string; months: number; price: numb
 export type FaqItem = { q: string; a: string };
 export type ResultItem = { name: string; detail: string; quote: string; before: string | null; after: string | null };
 
-const anon = () =>
-  createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+// Returns null when the Supabase settings are missing (e.g. a Vercel build before
+// the environment variables are added), so pages fall back instead of crashing.
+const anon = () => {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return null;
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+};
 
 export const mediaUrl = (path: string | null) =>
   path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/site-media/${path}` : null;
@@ -23,11 +27,12 @@ export async function getPlans(lang: Locale): Promise<PublicPlan[]> {
   "use cache";
   cacheTag("site");
   cacheLife("days");
-  const { data, error } = await anon()
+  const db = anon();
+  const { data, error } = db ? await db
     .from("plans")
     .select("id, name_en, name_el, months, price_cents, features_en, features_el, featured")
     .eq("is_public", true)
-    .order("sort");
+    .order("sort") : { data: null, error: true };
   if (!error && data?.length) {
     return data.map((p) => ({
       id: p.id,
@@ -48,7 +53,8 @@ export async function getPlanNames(lang: Locale): Promise<Record<string, string>
   "use cache";
   cacheTag("site");
   cacheLife("days");
-  const { data } = await anon().rpc("plan_names");
+  const db = anon();
+  const { data } = db ? await db.rpc("plan_names") : { data: null };
   if (Array.isArray(data) && data.length) {
     return Object.fromEntries(data.map((p: { id: string; name_en: string; name_el: string }) => [p.id, lang === "el" ? p.name_el || p.name_en : p.name_en || p.name_el]));
   }
@@ -60,7 +66,10 @@ export async function getFaq(lang: Locale): Promise<FaqItem[]> {
   "use cache";
   cacheTag("site");
   cacheLife("days");
-  const { data, error } = await anon().from("site_faq").select("q_en, a_en, q_el, a_el").eq("published", true).order("sort");
+  const db = anon();
+  const { data, error } = db
+    ? await db.from("site_faq").select("q_en, a_en, q_el, a_el").eq("published", true).order("sort")
+    : { data: null, error: true };
   if (!error && data) {
     return data
       .map((f) => (lang === "el" ? { q: f.q_el || f.q_en, a: f.a_el || f.a_en } : { q: f.q_en || f.q_el, a: f.a_en || f.a_el }))
@@ -74,7 +83,9 @@ export async function getResults(lang: Locale): Promise<ResultItem[]> {
   "use cache";
   cacheTag("site");
   cacheLife("days");
-  const { data, error } = await anon()
+  const db = anon();
+  if (!db) return [];
+  const { data, error } = await db
     .from("site_results")
     .select("name, detail_en, detail_el, quote_en, quote_el, before_path, after_path")
     .eq("published", true)
