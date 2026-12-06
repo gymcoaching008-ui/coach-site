@@ -303,7 +303,7 @@
       {
         "title": "Where it is stored",
         "text": [
-          "On servers inside the European Union, through the providers [Supabase] and [Vercel]. Your photos are private and only the coach can see them.",
+          "On servers in London, United Kingdom, through the provider Supabase; the site itself runs on Vercel. The EU recognises the UK as giving personal data equivalent protection. Your photos are private and only the coach can see them.",
           "Photos appear on the Results page only with your separate, written consent."
         ]
       },
@@ -361,6 +361,59 @@
       "Questionnaire",
       "Call with the coach",
       "Your program"
-    ]
+    ],
+    "pendingLabel": "One moment…",
+    "results": {
+      "checkEmail": "Check your inbox. We sent you a link to confirm your email. Open it on this device to continue to the questionnaire.",
+      "resetSent": "If an account exists for that email, we sent a link to set a new password. Check your inbox.",
+      "invalidCredentials": "That email and password don't match. Check them and try again.",
+      "emailNotConfirmed": "Confirm your email first. Open the link we sent when you signed up.",
+      "weakPassword": "Choose a longer password, at least 8 characters, ideally with a number.",
+      "rateLimit": "Too many attempts. Wait a minute and try again.",
+      "linkExpired": "This link has expired. Ask for a new one.",
+      "generic": "Something went wrong. Try again in a moment.",
+      "emailNotAllowed": "We can't send email to that address yet. The site's email service is still in test mode; please contact the coach."
+    },
+    "linkExpiredBanner": "That link has expired or was already used. Sign in, or ask for a new link.",
+    "updateMeta": "New password",
+    "updateTitle": "Set a new password",
+    "updateLead": "Choose a new password for your account.",
+    "newPassword": "New password",
+    "updateButton": "Save password"
+  },
+  "app": {
+    "meta": "Your account",
+    "loading": "Loading your account…",
+    "signOut": "Sign out",
+    "hello": "Hello, {name}",
+    "waitingTitle": "Thanks, we have your answers.",
+    "waitingText": "Your coach will read them and call you within two working days to agree on a plan. Payment happens after that call, outside the site. Once it's confirmed, your program appears here.",
+    "answersTitle": "Your answers",
+    "activeTitle": "Your plan is active",
+    "activeText": "Your coach is preparing your program. It will appear here, together with your weekly check-ins.",
+    "activeDates": "{plan}, until {end}",
+    "expiredTitle": "Your plan has ended",
+    "expiredText": "Your history is still here. To continue, contact your coach to renew.",
+    "contact": "Contact the coach"
+  },
+  "quiz": {
+    "meta": "Questionnaire",
+    "title": "Questionnaire",
+    "lead": "About ten minutes. Your answers are saved on this device as you go, so you can come back later.",
+    "stepOf": "Step {n} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Send to the coach",
+    "sending": "Sending…",
+    "required": "Answer this question to continue.",
+    "optional": "Optional",
+    "consentTitle": "Your consent",
+    "consentText": "Some of your answers are health information. We use them only to write your program, they are visible only to your coach, and you can ask us to delete them at any time.",
+    "consentLabel": "I agree that my coach can use my health information to write my program, as described in the {privacy}.",
+    "privacyLink": "privacy notice",
+    "consentRequired": "We can't coach you without this consent.",
+    "error": "Your answers couldn't be sent. Check your connection and try again; nothing you typed is lost.",
+    "yes": "Yes",
+    "no": "No"
   }
 }

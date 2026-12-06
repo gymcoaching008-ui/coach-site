@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/content/locales";
 import { getDictionary } from "../dictionaries";
 import { pageMeta } from "../meta";
 import { AuthShell } from "@/components/auth-shell";
 import { StubForm } from "@/components/stub-form";
+import { LinkExpiredNotice } from "@/components/chosen-plan";
+import { signIn } from "@/lib/auth-actions";
 
 export const generateMetadata = ({ params }: PageProps<"/[lang]/sign-in">) =>
   pageMeta(params, (d) => d.auth.signInMeta, "/sign-in");
@@ -16,12 +19,18 @@ export default async function SignIn({ params }: PageProps<"/[lang]/sign-in">) {
 
   return (
     <AuthShell title={t.signInTitle} lead={t.signInLead} panelTitle={t.panelTitle} steps={t.panelSteps}>
+      <Suspense fallback={null}>
+        <LinkExpiredNotice text={t.linkExpiredBanner} />
+      </Suspense>
       <StubForm
+        action={signIn}
+        hidden={{ lang }}
         fields={[
           { name: "email", type: "email", label: t.email, autoComplete: "email" },
           { name: "password", type: "password", label: t.password, autoComplete: "current-password" },
         ]}
         submit={t.signInButton}
+        pending={t.pendingLabel}
         messages={{
           required: t.required,
           invalidEmail: t.invalidEmail,
@@ -29,7 +38,7 @@ export default async function SignIn({ params }: PageProps<"/[lang]/sign-in">) {
           mustAgree: t.mustAgree,
           showPassword: t.showPassword,
           hidePassword: t.hidePassword,
-          notice: t.notYet,
+          results: t.results,
         }}
         footer={
           <div className="mt-4 flex flex-col items-center gap-3 text-[0.95rem] text-mute">

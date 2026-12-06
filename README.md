@@ -2,7 +2,16 @@
 
 Public site, client area and admin dashboard for an online coach. Built from the Coach Site Blueprint.
 
-Status: **phase 2 of 5** done. Home page plus about, results, contact, privacy (draft), sign-up, sign-in and reset-password, in Greek and English. Forms validate but do not send anything until phase 3 connects Supabase and email. Everything is placeholder content; text in [square brackets] must be replaced.
+Status: **phase 3 of 5** done. Public site (English default, Greek at /el), real accounts with Supabase (sign-up with email confirmation, sign-in, password reset, sign-out), the questionnaire, and the waiting page. Text in [square brackets] is placeholder content.
+
+## Supabase
+
+- Project: `coach-site` (London, eu-west-2). Schema and security rules: `supabase/migrations/`.
+- Every table has row-level security; clients see only their own rows, and only the coach (role `admin`) can change status, plans, payments and programs.
+- Status flow: `registered` (signed up) -> `pending` (quiz sent) -> `active` (coach records a payment) -> expired after `ends_on`.
+- Make the coach an admin once he has signed up: `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'COACH EMAIL');`
+- Environment variables (local `.env.local`, and in Vercel): see `.env.example`.
+- Before launch: custom SMTP (for example Resend) so emails reach every client; the built-in sender only emails Supabase team members.
 
 ## Run it
 

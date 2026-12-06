@@ -154,3 +154,8 @@ details[open] .pl { transform: rotate(45deg); }
 /* Resting positions of the fanned cards when motion is reduced */
 .card-a { transform: rotate(-6deg); }
 .card-b { transform: rotate(5deg); }
+
+/* Quiz: each step slides in */
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-step { animation: fade-in 0.6s var(--ease-out-expo) both; }
+}

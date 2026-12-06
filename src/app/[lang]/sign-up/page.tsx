@@ -7,6 +7,7 @@ import { pageMeta } from "../meta";
 import { AuthShell } from "@/components/auth-shell";
 import { StubForm } from "@/components/stub-form";
 import { ChosenPlan } from "@/components/chosen-plan";
+import { signUp } from "@/lib/auth-actions";
 
 export const generateMetadata = ({ params }: PageProps<"/[lang]/sign-up">) =>
   pageMeta(params, (d) => d.auth.signUpMeta, "/sign-up");
@@ -21,10 +22,14 @@ export default async function SignUp({ params }: PageProps<"/[lang]/sign-up">) {
 
   return (
     <AuthShell title={t.signUpTitle} lead={t.signUpLead} panelTitle={t.panelTitle} steps={t.panelSteps} activeStep={0}>
-      <Suspense fallback={null}>
-        <ChosenPlan prefix={t.chosenPlan} names={planNames} />
-      </Suspense>
       <StubForm
+        action={signUp}
+        hidden={{ lang }}
+        inside={
+          <Suspense fallback={null}>
+            <ChosenPlan prefix={t.chosenPlan} names={planNames} />
+          </Suspense>
+        }
         fields={[
           { name: "name", type: "text", label: t.name, autoComplete: "name" },
           { name: "email", type: "email", label: t.email, autoComplete: "email" },
@@ -44,7 +49,16 @@ export default async function SignUp({ params }: PageProps<"/[lang]/sign-up">) {
           },
         ]}
         submit={t.signUpButton}
-        messages={{ ...pick(t), notice: t.notYet }}
+        pending={t.pendingLabel}
+        messages={{
+          required: t.required,
+          invalidEmail: t.invalidEmail,
+          shortPassword: t.shortPassword,
+          mustAgree: t.mustAgree,
+          showPassword: t.showPassword,
+          hidePassword: t.hidePassword,
+          results: t.results,
+        }}
         footer={
           <p className="mt-4 text-center text-[0.95rem] text-mute">
             {t.haveAccount}{" "}
@@ -56,9 +70,4 @@ export default async function SignUp({ params }: PageProps<"/[lang]/sign-up">) {
       />
     </AuthShell>
   );
-}
-
-function pick(t: { required: string; invalidEmail: string; shortPassword: string; mustAgree: string; showPassword: string; hidePassword: string }) {
-  const { required, invalidEmail, shortPassword, mustAgree, showPassword, hidePassword } = t;
-  return { required, invalidEmail, shortPassword, mustAgree, showPassword, hidePassword };
 }
