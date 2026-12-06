@@ -66,6 +66,16 @@ async function Overview({ lang, d }: { lang: Locale; d: Dictionary }) {
         <span className="mask"><span style={{ animationDelay: "80ms" }}>{t.title}</span></span>
       </h1>
 
+      {people.length === 0 && (
+        <div className="fade mt-8 rounded-3xl bg-pine p-8 text-paper" style={{ animationDelay: "150ms" }}>
+          <p className="text-2xl font-light tracking-[-0.02em]">{d.admin.welcomeTitle}</p>
+          <p className="mt-3 max-w-[56ch] text-paper/80">{d.admin.welcomeText}</p>
+          <Link href={`/${lang}`} className="btn btn-light mt-6 inline-flex min-h-11 items-center rounded-full bg-paper px-5 font-medium text-ink">
+            {d.admin.viewSite}
+          </Link>
+        </div>
+      )}
+
       <dl className="fade mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4" style={{ animationDelay: "200ms" }}>
         {stats.map((s) => (
           <div key={s.label} className="flex flex-col-reverse gap-1 bg-paper p-6">

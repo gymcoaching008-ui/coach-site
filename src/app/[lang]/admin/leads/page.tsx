@@ -68,6 +68,7 @@ async function Leads({ lang, d }: { lang: Locale; d: Dictionary }) {
                       <Badge tone={r.status}>{d.admin.leadStatus[r.status]}</Badge>
                     </div>
                     <p className="mt-1 text-sm text-mute">{r.email}{a.contact ? ` · ${a.contact}` : ""}</p>
+                    <ContactLinks contact={a.contact} email={r.email} labels={{ call: d.admin.call, message: d.admin.message }} />
                   </div>
                   <Link href={`/${lang}/admin/athletes/${r.user_id}?tab=answers`} className="link text-[0.95rem] text-pine">
                     {t.open}
@@ -94,13 +95,32 @@ async function Leads({ lang, d }: { lang: Locale; d: Dictionary }) {
                     <label htmlFor={`nt-${r.id}`} className="mb-1.5 block text-sm font-medium">{t.notes}</label>
                     <input id={`nt-${r.id}`} name="notes" defaultValue={r.notes} className={field} />
                   </div>
-                  <SaveButton label={t.save} variant="outline" />
+                  <SaveButton saved={d.admin.saved} label={t.save} variant="outline" />
                 </form>
               </li>
             );
           })}
         </ul>
       )}
+    </div>
+  );
+}
+
+// One-tap ways to reach a lead: a phone number gets Call and WhatsApp,
+// an @handle gets Instagram, and email is always there.
+function ContactLinks({ contact, email, labels }: { contact?: string; email: string; labels: { call: string; message: string } }) {
+  const c = (contact ?? "").trim();
+  const digits = c.replace(/[^\d+]/g, "");
+  const isPhone = digits.replace("+", "").length >= 8;
+  const handle = c.startsWith("@") ? c.slice(1).replace(/[^\w.]/g, "") : "";
+  const intl = digits.startsWith("+") ? digits.slice(1) : digits.startsWith("00") ? digits.slice(2) : digits.length === 10 ? `30${digits}` : digits;
+  const pill = "inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3.5 text-sm hover:border-pine hover:text-pine";
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      {isPhone && <a className={pill} href={`tel:${digits}`}>{labels.call}</a>}
+      {isPhone && <a className={pill} href={`https://wa.me/${intl}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+      {handle && <a className={pill} href={`https://instagram.com/${handle}`} target="_blank" rel="noopener noreferrer">Instagram</a>}
+      <a className={pill} href={`mailto:${email}`}>Email</a>
     </div>
   );
 }

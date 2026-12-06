@@ -17,7 +17,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
             <AdminNav lang={lang} labels={t.nav} />
           </Suspense>
         </div>
-        <div className="hidden pb-1.5 sm:block"><SignOutButton lang={lang} label={(await getDictionary(lang)).app.signOut} /></div>
+        <div className="pb-1.5"><SignOutButton lang={lang} label={(await getDictionary(lang)).app.signOut} /></div>
       </div>
       <div className="pt-10">{children}</div>
     </div>

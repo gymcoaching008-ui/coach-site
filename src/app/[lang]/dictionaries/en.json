@@ -17,7 +17,9 @@
     "switchLanguageLabel": "Αλλαγή σε ελληνικά",
     "results": "Results",
     "contact": "Contact",
-    "home": "Home"
+    "home": "Home",
+    "myAccount": "My account",
+    "dashboard": "Dashboard"
   },
   "hero": {
     "title": "Training and nutrition, planned around you.",
@@ -364,7 +366,7 @@
     ],
     "pendingLabel": "One moment…",
     "results": {
-      "checkEmail": "Check your inbox. We sent you a link to confirm your email. Open it on this device to continue to the questionnaire.",
+      "checkEmail": "Check your inbox. We sent you a link to confirm your email. Open it on this device to continue to the questionnaire. If it isn't there in a few minutes, check your spam folder.",
       "resetSent": "If an account exists for that email, we sent a link to set a new password. Check your inbox.",
       "invalidCredentials": "That email and password don't match. Check them and try again.",
       "emailNotConfirmed": "Confirm your email first. Open the link we sent when you signed up.",
@@ -394,7 +396,21 @@
     "activeDates": "{plan}, until {end}",
     "expiredTitle": "Your plan has ended",
     "expiredText": "Your history is still here. To continue, contact your coach to renew.",
-    "contact": "Contact the coach"
+    "contact": "Contact the coach",
+    "programTitle": "Your program",
+    "programUpdated": "Updated {date}",
+    "training": "Training",
+    "nutrition": "Nutrition",
+    "supplements": "Supplements",
+    "nextTitle": "What happens next",
+    "nextSteps": [
+      "Questionnaire sent",
+      "Call with your coach",
+      "Payment, outside the site",
+      "Your program appears here"
+    ],
+    "questions": "Questions? Write to your coach.",
+    "emptySection": "Nothing here yet."
   },
   "quiz": {
     "meta": "Questionnaire",
@@ -548,6 +564,12 @@
       "method": "Method",
       "total": "Total",
       "empty": "No payments yet."
-    }
+    },
+    "saved": "Saved",
+    "welcomeTitle": "Your dashboard is ready",
+    "welcomeText": "When someone signs up and sends the questionnaire, they appear here. Share your site link to get the first athletes.",
+    "viewSite": "View your site",
+    "call": "Call",
+    "message": "Message"
   }
 }

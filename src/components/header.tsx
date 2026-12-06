@@ -7,6 +7,7 @@ import type { Locale } from "@/content/locales";
 import { brand } from "@/content/site";
 
 type Nav = {
+  myAccount: string;
   results: string;
   contact: string;
   approach: string;
@@ -24,6 +25,7 @@ type Nav = {
 
 export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
   const [open, setOpen] = useState(false);
+  const [signedIn, recheckSignedIn] = useSignedIn();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -78,15 +80,26 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
 
         <div className="ml-auto flex items-center gap-6 text-[0.95rem] md:ml-0">
           {langLink("link hidden text-mute hover:text-ink sm:block")}
-          <Link href={`/${lang}/sign-in`} className="link hidden text-mute hover:text-ink sm:block">
-            {nav.signIn}
-          </Link>
-          <Link
-            href={`/${lang}/sign-up`}
-            className="btn inline-flex min-h-11 items-center rounded-full bg-pine px-5 font-medium text-paper"
-          >
-            {nav.start}
-          </Link>
+          {signedIn ? (
+            <Link
+              href={`/${lang}/app`}
+              className="btn inline-flex min-h-11 items-center rounded-full bg-pine px-5 font-medium text-paper"
+            >
+              {nav.myAccount}
+            </Link>
+          ) : (
+            <>
+              <Link href={`/${lang}/sign-in`} className="link hidden text-mute hover:text-ink sm:block">
+                {nav.signIn}
+              </Link>
+              <Link
+                href={`/${lang}/sign-up`}
+                className="btn inline-flex min-h-11 items-center rounded-full bg-pine px-5 font-medium text-paper"
+              >
+                {nav.start}
+              </Link>
+            </>
+          )}
           <button
             type="button"
             className="-mr-2 p-2 md:hidden"
@@ -113,7 +126,12 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
       />
 
       <Suspense fallback={null}>
-        <CloseOnNavigate onNavigate={() => setOpen(false)} />
+        <CloseOnNavigate
+          onNavigate={() => {
+            setOpen(false);
+            recheckSignedIn();
+          }}
+        />
       </Suspense>
 
       {open && (
@@ -128,7 +146,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
             ))}
           </ul>
           <div className="mt-6 flex gap-8 text-mute">
-            <Link href={`/${lang}/sign-in`}>{nav.signIn}</Link>
+            {!signedIn && <Link href={`/${lang}/sign-in`}>{nav.signIn}</Link>}
             {langLink("")}
           </div>
         </nav>
@@ -156,4 +174,13 @@ function CloseOnNavigate({ onNavigate }: { onNavigate: () => void }) {
   const pathname = usePathname();
   useEffect(() => onNavigate(), [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
+}
+
+// Supabase keeps the session in a readable "sb-...-auth-token" cookie.
+// Checked after mount, so the first paint matches the server render.
+function useSignedIn(): [boolean, () => void] {
+  const [signedIn, setSignedIn] = useState(false);
+  const check = () => setSignedIn(/(?:^|;\s*)sb-[^=]+-auth-token(?:\.\d+)?=/.test(document.cookie));
+  useEffect(check, []);
+  return [signedIn, check];
 }

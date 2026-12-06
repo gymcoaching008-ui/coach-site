@@ -147,7 +147,7 @@ async function OverviewTab({ lang, d, p, status, supabase }: { lang: Locale; d: 
                 ))}
               </select>
             </div>
-            <SaveButton label={t.saveStatus} variant="outline" />
+            <SaveButton saved={d.admin.saved} label={t.saveStatus} variant="outline" />
           </form>
         </Panel>
       </div>
@@ -247,7 +247,7 @@ async function PaymentsTab({ lang, d, p, supabase }: { lang: Locale; d: Dictiona
             <input id="note" name="note" className={field} />
           </div>
           <p className="text-sm text-mute sm:col-span-2">{t.recordHint}</p>
-          <div className="sm:col-span-2"><SaveButton label={t.record} /></div>
+          <div className="sm:col-span-2"><SaveButton saved={d.admin.saved} label={t.record} /></div>
         </form>
       </Panel>
 
@@ -290,7 +290,7 @@ async function ProgramTab({ d, id, supabase }: { d: Dictionary; id: string; supa
         <input type="checkbox" name="published" defaultChecked={data?.published ?? false} className="h-5 w-5 accent-pine" />
         {t.published}
       </label>
-      <div><SaveButton label={t.saveProgram} /></div>
+      <div><SaveButton saved={d.admin.saved} label={t.saveProgram} /></div>
     </form>
   );
 }
@@ -322,7 +322,7 @@ async function CheckInsTab({ lang, d, id, supabase }: { lang: Locale; d: Diction
               <input type="hidden" name="check_in_id" value={c.id} />
               <label htmlFor={`r-${c.id}`} className="text-sm font-medium">{t.reply}</label>
               <textarea id={`r-${c.id}`} name="reply" rows={3} required className={`${field} resize-y`} />
-              <div><SaveButton label={t.sendReply} /></div>
+              <div><SaveButton saved={d.admin.saved} label={t.sendReply} /></div>
             </form>
           )}
         </li>
@@ -339,7 +339,7 @@ async function NotesTab({ d, id, supabase }: { d: Dictionary; id: string; supaba
       <input type="hidden" name="user_id" value={id} />
       <p className="text-mute">{t.notesHint}</p>
       <textarea name="notes" aria-label={t.tabs.notes} rows={14} defaultValue={data?.notes ?? ""} className={`${field} resize-y leading-relaxed`} />
-      <div><SaveButton label={t.saveNotes} /></div>
+      <div><SaveButton saved={d.admin.saved} label={t.saveNotes} /></div>
     </form>
   );
 }

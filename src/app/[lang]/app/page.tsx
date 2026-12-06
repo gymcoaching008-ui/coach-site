@@ -47,13 +47,7 @@ async function AccountHome({ lang, d }: { lang: Locale; d: Dictionary }) {
       {profile.status === "pending" && <Waiting lang={lang} d={d} userId={profile.id} />}
 
       {profile.status === "active" && (
-        <StatusCard title={t.activeTitle} text={t.activeText}>
-          {profile.ends_on && (
-            <p className="mt-6 inline-flex rounded-full border border-line bg-white/70 px-4 py-2 text-sm">
-              {t.activeDates.replace("{plan}", planName).replace("{end}", fmt(profile.ends_on))}
-            </p>
-          )}
-        </StatusCard>
+        <ActiveHome lang={lang} d={d} userId={profile.id} planLine={profile.ends_on ? t.activeDates.replace("{plan}", planName).replace("{end}", fmt(profile.ends_on)) : ""} />
       )}
 
       {profile.status === "expired" && (
@@ -89,6 +83,7 @@ async function Waiting({ lang, d, userId }: { lang: Locale; d: Dictionary; userI
 
   return (
     <StatusCard title={d.app.waitingTitle} text={d.app.waitingText}>
+      <NextSteps title={d.app.nextTitle} steps={d.app.nextSteps} current={1} />
       <div className="mt-14">
         <h2 className="text-xl font-medium">{d.app.answersTitle}</h2>
         <div className="mt-6 flex flex-col gap-8">
@@ -112,5 +107,86 @@ async function Waiting({ lang, d, userId }: { lang: Locale; d: Dictionary; userI
         </div>
       </div>
     </StatusCard>
+  );
+}
+
+function NextSteps({ title, steps, current }: { title: string; steps: string[]; current: number }) {
+  return (
+    <div className="mt-10 rounded-3xl border border-line bg-white/60 p-6">
+      <h2 className="text-sm text-mute">{title}</h2>
+      <ol className="mt-4 grid gap-3 sm:grid-cols-4 sm:gap-4">
+        {steps.map((s, i) => {
+          const done = i < current;
+          const now = i === current;
+          return (
+            <li key={s} className="flex items-center gap-3 sm:flex-col sm:items-start" aria-current={now ? "step" : undefined}>
+              <span
+                className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border text-xs tabular-nums ${
+                  done ? "border-pine bg-pine text-paper" : now ? "border-pine text-pine" : "border-line text-mute"
+                }`}
+              >
+                {done ? (
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2l2 2L8 3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                ) : (
+                  i + 1
+                )}
+              </span>
+              <span className={`text-[0.95rem] ${now ? "font-medium" : done ? "text-ink" : "text-mute"}`}>{s}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+async function ActiveHome({ lang, d, userId, planLine }: { lang: Locale; d: Dictionary; userId: string; planLine: string }) {
+  const t = d.app;
+  const supabase = await createClient();
+  // Row-level security only returns the athlete's own program, and only once published.
+  const { data: program } = await supabase
+    .from("programs")
+    .select("training, nutrition, supplements, updated_at")
+    .eq("user_id", userId)
+    .maybeSingle();
+  const text = (v: unknown) => ((v as { text?: string } | null)?.text ?? "").trim();
+
+  if (!program) {
+    return (
+      <StatusCard title={t.activeTitle} text={t.activeText}>
+        {planLine && <p className="mt-6 inline-flex rounded-full border border-line bg-white/70 px-4 py-2 text-sm">{planLine}</p>}
+      </StatusCard>
+    );
+  }
+
+  const sections = [
+    { key: "training", title: t.training, body: text(program.training) },
+    { key: "nutrition", title: t.nutrition, body: text(program.nutrition) },
+    { key: "supplements", title: t.supplements, body: text(program.supplements) },
+  ].filter((s) => s.body);
+  const updated = new Intl.DateTimeFormat(lang === "el" ? "el-GR" : "en-GB", { day: "numeric", month: "long" }).format(new Date(program.updated_at));
+
+  return (
+    <div className="mt-10">
+      <h1 className="text-[clamp(2.4rem,5vw,3.75rem)] leading-[1.05] font-light tracking-[-0.035em]">
+        <span className="mask"><span style={{ animationDelay: "120ms" }}>{t.programTitle}</span></span>
+      </h1>
+      <div className="fade mt-5 flex flex-wrap items-center gap-3 text-sm" style={{ animationDelay: "280ms" }}>
+        {planLine && <span className="rounded-full border border-line bg-white/70 px-4 py-2">{planLine}</span>}
+        <span className="text-mute">{t.programUpdated.replace("{date}", updated)}</span>
+      </div>
+      <div className="fade mt-10 flex flex-col gap-5" style={{ animationDelay: "380ms" }}>
+        {sections.map((s) => (
+          <section key={s.key} className="rounded-3xl border border-line bg-white/70 p-6 md:p-8">
+            <h2 className="text-xl font-medium">{s.title}</h2>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed whitespace-pre-line">{s.body}</p>
+          </section>
+        ))}
+      </div>
+      <p className="fade mt-8 text-mute" style={{ animationDelay: "440ms" }}>
+        {t.questions}{" "}
+        <Link href={`/${lang}/contact`} className="link text-ink">{d.app.contact}</Link>
+      </p>
+    </div>
   );
 }
