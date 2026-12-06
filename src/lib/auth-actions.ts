@@ -88,3 +88,16 @@ export async function updatePassword(_prev: FormResult, fd: FormData): Promise<F
   if (error) return { error: errorKey(error.message, error.code) };
   redirect(`/${lang}/app`);
 }
+
+// "Continue with Google": Supabase sends the visitor to Google and back to
+// /auth/confirm, which finishes the sign-in and opens their account.
+export async function signInWithGoogle(fd: FormData) {
+  const lang = langOf(fd);
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${await siteOrigin()}/auth/confirm?next=/${lang}/app` },
+  });
+  if (error || !data.url) redirect(`/${lang}/sign-in?link=expired`);
+  redirect(data.url);
+}

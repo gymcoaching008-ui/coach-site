@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { ProgramView } from "@/components/program-view";
+import { getPlanNames } from "@/lib/site-content";
+import { isEmptyProgram, pruneProgram, toProgram } from "@/content/program";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { hasLocale, type Locale } from "@/content/locales";
@@ -36,7 +39,7 @@ async function AccountHome({ lang, d }: { lang: Locale; d: Dictionary }) {
   const firstName = profile.full_name.split(" ")[0] || "";
   const fmt = (iso: string) =>
     new Intl.DateTimeFormat(lang === "el" ? "el-GR" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
-  const planName = profile.plan_id ? (d.plans.items as Record<string, { name: string }>)[profile.plan_id]?.name ?? profile.plan_id : "";
+  const planName = profile.plan_id ? (await getPlanNames(lang))[profile.plan_id] ?? profile.plan_id : "";
 
   if (profile.status === "active" || profile.status === "expired") {
     return (
@@ -160,9 +163,9 @@ async function ActiveHome({ lang, d, userId, planLine }: { lang: Locale; d: Dict
     .select("training, nutrition, supplements, updated_at")
     .eq("user_id", userId)
     .maybeSingle();
-  const text = (v: unknown) => ((v as { text?: string } | null)?.text ?? "").trim();
+  const parsed = program ? pruneProgram(toProgram(program)) : null;
 
-  if (!program) {
+  if (!program || !parsed || isEmptyProgram(parsed)) {
     return (
       <StatusCard title={t.activeTitle} text={t.activeText}>
         {planLine && <p className="mt-6 inline-flex rounded-full border border-line bg-white/70 px-4 py-2 text-sm">{planLine}</p>}
@@ -170,11 +173,6 @@ async function ActiveHome({ lang, d, userId, planLine }: { lang: Locale; d: Dict
     );
   }
 
-  const sections = [
-    { key: "training", title: t.training, body: text(program.training) },
-    { key: "nutrition", title: t.nutrition, body: text(program.nutrition) },
-    { key: "supplements", title: t.supplements, body: text(program.supplements) },
-  ].filter((s) => s.body);
   const updated = new Intl.DateTimeFormat(lang === "el" ? "el-GR" : "en-GB", { day: "numeric", month: "long" }).format(new Date(program.updated_at));
 
   return (
@@ -185,14 +183,10 @@ async function ActiveHome({ lang, d, userId, planLine }: { lang: Locale; d: Dict
       <div className="fade mt-5 flex flex-wrap items-center gap-3 text-sm" style={{ animationDelay: "280ms" }}>
         {planLine && <span className="rounded-full border border-line bg-white/70 px-4 py-2">{planLine}</span>}
         <span className="text-mute">{t.programUpdated.replace("{date}", updated)}</span>
+        <a href={`/api/program-pdf?lang=${lang}`} className="link ml-auto text-pine">{d.programView.downloadPdf}</a>
       </div>
-      <div className="fade mt-10 flex flex-col gap-5" style={{ animationDelay: "380ms" }}>
-        {sections.map((s) => (
-          <section key={s.key} className="rounded-3xl border border-line bg-white/70 p-6 md:p-8">
-            <h2 className="text-xl font-medium">{s.title}</h2>
-            <p className="mt-4 text-[1.0625rem] leading-relaxed whitespace-pre-line">{s.body}</p>
-          </section>
-        ))}
+      <div className="fade mt-10" style={{ animationDelay: "380ms" }}>
+        <ProgramView d={d} program={parsed} />
       </div>
       <p className="fade mt-8 text-mute" style={{ animationDelay: "440ms" }}>
         {t.questions}{" "}

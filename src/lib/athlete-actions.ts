@@ -1,4 +1,8 @@
 "use server";
+import { after } from "next/server";
+import { emailEnabled, sendEmail, siteUrl } from "@/lib/email";
+import { getDictionary } from "@/app/[lang]/dictionaries";
+import { brand } from "@/content/site";
 
 import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -49,7 +53,25 @@ export async function createCheckIn(input: CheckInInput): Promise<{ ok: boolean 
   });
   if (error) return { ok: false };
   refresh();
+  // Tell the coach, after the athlete already has their "sent" confirmation.
+  after(() => notifyCoach(supabase, uid, weight, photos.length));
   return { ok: true };
+}
+
+async function notifyCoach(supabase: Awaited<ReturnType<typeof me>>["supabase"], uid: string, weight: number | null, photos: number) {
+  if (!emailEnabled()) return;
+  const { data: profile } = await supabase.from("profiles").select("full_name").eq("id", uid).maybeSingle();
+  const lang = process.env.COACH_LOCALE === "en" ? "en" : "el";
+  const t = (await getDictionary(lang)).emails;
+  const name = profile?.full_name || "—";
+  const fmt = (n: number) => n.toLocaleString(lang === "el" ? "el-GR" : "en-GB");
+  await sendEmail({
+    to: process.env.COACH_EMAIL ?? brand.email,
+    subject: t.checkinSubject.replace("{name}", name),
+    heading: t.checkinHeading.replace("{name}", name),
+    paragraphs: [weight !== null ? t.checkinWeight.replace("{kg}", fmt(weight)) : "", photos ? t.checkinPhotos.replace("{n}", String(photos)) : ""].filter(Boolean),
+    button: siteUrl() ? { label: t.checkinButton, href: `${siteUrl()}/${lang}/admin/athletes/${uid}?tab=checkins` } : undefined,
+  });
 }
 
 export type AccountResult = { ok?: string; error?: string } | null;

@@ -5,6 +5,7 @@ import { hasLocale } from "@/content/locales";
 import { getDictionary } from "../dictionaries";
 import { pageMeta } from "../meta";
 import { AuthShell } from "@/components/auth-shell";
+import { GoogleButton } from "@/components/google-button";
 import { StubForm } from "@/components/stub-form";
 import { LinkExpiredNotice } from "@/components/chosen-plan";
 import { signIn } from "@/lib/auth-actions";
@@ -21,6 +22,9 @@ export default async function SignIn({ params }: PageProps<"/[lang]/sign-in">) {
     <AuthShell title={t.signInTitle} lead={t.signInLead} panelTitle={t.panelTitle} steps={t.panelSteps}>
       <Suspense fallback={null}>
         <LinkExpiredNotice text={t.linkExpiredBanner} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <GoogleButton lang={lang} label={t.google} or={t.orEmail} />
       </Suspense>
       <StubForm
         action={signIn}

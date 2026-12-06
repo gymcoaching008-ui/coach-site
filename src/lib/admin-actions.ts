@@ -1,4 +1,5 @@
 "use server";
+import { pruneProgram, toProgram } from "@/content/program";
 
 import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -79,14 +80,33 @@ export async function saveProgram(fd: FormData) {
   const supabase = await coach();
   const userId = s(fd, "user_id");
   if (!uuidOk(userId)) return;
+  let raw: unknown = null;
+  try {
+    raw = JSON.parse(String(fd.get("program") ?? "null"));
+  } catch {
+    return;
+  }
+  const p = pruneProgram(toProgram(raw as Parameters<typeof toProgram>[0]));
   await supabase.from("programs").upsert(
-    {
-      user_id: userId,
-      training: { text: s(fd, "training", 20000) },
-      nutrition: { text: s(fd, "nutrition", 20000) },
-      supplements: { text: s(fd, "supplements", 20000) },
-      published: fd.get("published") === "on",
-    },
+    { user_id: userId, training: p.training, nutrition: p.nutrition, supplements: p.supplements, published: fd.get("published") === "on" },
+    { onConflict: "user_id" },
+  );
+  refresh();
+}
+
+// Copies another athlete's program into this one as a starting point. Keeps the
+// target's published flag (a brand-new program starts unpublished).
+export async function copyProgram(fd: FormData) {
+  const supabase = await coach();
+  const to = s(fd, "user_id");
+  const from = s(fd, "from_user");
+  if (!uuidOk(to) || !uuidOk(from) || to === from) return;
+  const { data: src } = await supabase.from("programs").select("training, nutrition, supplements").eq("user_id", from).maybeSingle();
+  if (!src) return;
+  const { data: existing } = await supabase.from("programs").select("published").eq("user_id", to).maybeSingle();
+  const p = pruneProgram(toProgram(src));
+  await supabase.from("programs").upsert(
+    { user_id: to, training: p.training, nutrition: p.nutrition, supplements: p.supplements, published: existing?.published ?? false },
     { onConflict: "user_id" },
   );
   refresh();

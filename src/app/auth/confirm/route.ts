@@ -15,7 +15,14 @@ export async function GET(request: NextRequest) {
 
   let ok = false;
   if (code) {
-    ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+    ok = !error;
+    // Someone who just signed up with Google from the Greek site gets Greek.
+    // (Google gives no language, so their profile would otherwise default to English.)
+    const user = data?.user;
+    if (ok && user && next.startsWith("/el") && user.app_metadata?.provider === "google" && Date.now() - new Date(user.created_at).getTime() < 5 * 60_000) {
+      await supabase.from("profiles").update({ locale: "el" }).eq("id", user.id);
+    }
   } else if (tokenHash && type) {
     ok = !(await supabase.auth.verifyOtp({ type, token_hash: tokenHash })).error;
   }

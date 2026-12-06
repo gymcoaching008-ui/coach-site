@@ -5,6 +5,7 @@ import { getDictionary } from "../dictionaries";
 import { pageMeta } from "../meta";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
+import { getResults } from "@/lib/site-content";
 
 export const generateMetadata = ({ params }: PageProps<"/[lang]/results">) =>
   pageMeta(params, (d) => d.resultsPage.meta, "/results");
@@ -15,6 +16,9 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = (await getDictionary(lang)).resultsPage;
+  // Until the coach publishes real results, the page keeps its placeholders.
+  const real = await getResults(lang);
+  const items = real.length ? real : t.items.map((i) => ({ ...i, before: null as string | null, after: null as string | null }));
 
   return (
     <>
@@ -22,7 +26,7 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
 
       <section className={`${wrap} pb-24 md:pb-32`}>
         <ul className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-          {t.items.map((item, i) => (
+          {items.map((item, i) => (
             <Reveal as="li" key={i}>
               <figure className="fade" style={{ transitionDelay: `${(i % 2) * 120}ms` }}>
                 <div className="grid grid-cols-2 gap-2">
@@ -31,6 +35,10 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
                       key={label}
                       className={`relative aspect-[4/5] overflow-hidden ${j ? "rounded-r-3xl bg-[#dfe3dc]" : "rounded-l-3xl bg-paper-deep"}`}
                     >
+                      {(j ? item.after : item.before) && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={(j ? item.after : item.before)!} alt={`${item.name}: ${label}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                      )}
                       <span className="absolute bottom-3 left-4 rounded-full bg-paper/80 px-2.5 py-1 text-xs text-mute-deep">{label}</span>
                     </div>
                   ))}

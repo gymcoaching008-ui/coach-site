@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPlanNames } from "@/lib/site-content";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/content/locales";
@@ -36,7 +37,7 @@ async function Payments({ lang, d }: { lang: Locale; d: Dictionary }) {
       .lte("ends_on", addDays(now, 14))
       .order("ends_on"),
   ]);
-  const plans = d.plans.items as Record<string, { name: string }>;
+  const planNames = await getPlanNames(lang);
   const total = (payments ?? []).reduce((s, p) => s + p.amount_cents, 0);
   const name = (v: unknown) => (Array.isArray(v) ? v[0]?.full_name : (v as { full_name?: string } | null)?.full_name) ?? "";
 
@@ -60,7 +61,7 @@ async function Payments({ lang, d }: { lang: Locale; d: Dictionary }) {
                     <Link href={`/${lang}/admin/athletes/${p.id}?tab=payments`} className="group flex items-center justify-between gap-4 py-3.5">
                       <span>
                         <span className="block font-medium group-hover:text-pine">{p.full_name}</span>
-                        <span className="block text-sm text-mute">{p.plan_id ? plans[p.plan_id]?.name ?? p.plan_id : ""}</span>
+                        <span className="block text-sm text-mute">{p.plan_id ? planNames[p.plan_id] ?? p.plan_id : ""}</span>
                       </span>
                       <span className={`text-sm tabular-nums ${late ? "text-[#a3412b]" : "text-mute"}`}>
                         {(late ? d.admin.overview.ended : d.admin.overview.ends).replace("{date}", fmtDate(lang, p.ends_on))}
@@ -93,7 +94,7 @@ async function Payments({ lang, d }: { lang: Locale; d: Dictionary }) {
                     <tr key={p.id}>
                       <td className="px-2 py-3 tabular-nums">{fmtDate(lang, p.paid_on)}</td>
                       <td className="px-2 py-3"><Link href={`/${lang}/admin/athletes/${p.user_id}?tab=payments`} className="hover:text-pine">{name(p.profiles)}</Link></td>
-                      <td className="px-2 py-3">{plans[p.plan_id]?.name ?? p.plan_id}</td>
+                      <td className="px-2 py-3">{planNames[p.plan_id] ?? p.plan_id}</td>
                       <td className="px-2 py-3 text-mute">{p.method}</td>
                       <td className="px-2 py-3 text-right tabular-nums">{fmtMoney(lang, p.amount_cents)}</td>
                     </tr>

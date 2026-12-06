@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, useTransition } from "react";
+import { compressImage as compress } from "@/lib/compress-image";
 import { createClient } from "@/lib/supabase/client";
 import { createCheckIn } from "@/lib/athlete-actions";
 
@@ -14,17 +15,6 @@ type T = {
 
 type Slot = "front" | "side" | "back";
 type Photo = { preview: string; path?: string; busy: boolean; failed?: boolean };
-
-// Shrinks a photo in the browser before upload: long edge 1600px, JPEG.
-async function compress(file: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("encode"))), "image/jpeg", 0.82));
-}
 
 export function CheckInForm({ userId, today, t }: { userId: string; today: string; t: T }) {
   const id = useId();

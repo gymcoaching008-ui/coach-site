@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { getPlanNames } from "@/lib/site-content";
 import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/content/locales";
 import { getDictionary, type Dictionary } from "../../dictionaries";
@@ -29,7 +30,7 @@ async function Athletes({ lang, d }: { lang: Locale; d: Dictionary }) {
 
   const last = new Map<string, string>();
   (checkIns ?? []).forEach((c) => { if (!last.has(c.user_id)) last.set(c.user_id, c.checked_on); });
-  const plans = d.plans.items as Record<string, { name: string }>;
+  const planNames = await getPlanNames(lang);
   const now = today();
   const soon = addDays(now, 7);
 
@@ -40,7 +41,7 @@ async function Athletes({ lang, d }: { lang: Locale; d: Dictionary }) {
       name: p.full_name,
       email: p.email,
       status: expired ? "expired" : p.status,
-      plan: p.plan_id ? plans[p.plan_id]?.name ?? p.plan_id : "",
+      plan: p.plan_id ? planNames[p.plan_id] ?? p.plan_id : "",
       ends: fmtDate(lang, p.ends_on),
       endsSoon: Boolean(p.status === "active" && p.ends_on && p.ends_on <= soon),
       lastCheckIn: fmtDate(lang, last.get(p.id)),

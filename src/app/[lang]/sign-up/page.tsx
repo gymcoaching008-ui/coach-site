@@ -5,6 +5,8 @@ import { hasLocale } from "@/content/locales";
 import { getDictionary } from "../dictionaries";
 import { pageMeta } from "../meta";
 import { AuthShell } from "@/components/auth-shell";
+import { getPlanNames } from "@/lib/site-content";
+import { GoogleButton } from "@/components/google-button";
 import { StubForm } from "@/components/stub-form";
 import { ChosenPlan } from "@/components/chosen-plan";
 import { signUp } from "@/lib/auth-actions";
@@ -18,10 +20,13 @@ export default async function SignUp({ params }: PageProps<"/[lang]/sign-up">) {
   const d = await getDictionary(lang);
   const t = d.auth;
   const [before, after] = t.agree.split("{privacy}");
-  const planNames = Object.fromEntries(Object.entries(d.plans.items).map(([id, p]) => [id, p.name]));
+  const planNames = await getPlanNames(lang);
 
   return (
     <AuthShell title={t.signUpTitle} lead={t.signUpLead} panelTitle={t.panelTitle} steps={t.panelSteps} activeStep={0}>
+      <Suspense fallback={null}>
+        <GoogleButton lang={lang} label={t.google} or={t.orEmail} />
+      </Suspense>
       <StubForm
         action={signUp}
         hidden={{ lang }}

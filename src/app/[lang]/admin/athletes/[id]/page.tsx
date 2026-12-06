@@ -1,15 +1,18 @@
 import Link from "next/link";
+import { getPlanNames } from "@/lib/site-content";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/content/locales";
 import { getDictionary, type Dictionary } from "../../../dictionaries";
 import { requireAdmin, fmtDate, fmtMoney, today } from "@/lib/admin";
-import { setStatus, toggleChecklist, recordPayment, saveProgram, replyCheckIn, saveNotes } from "@/lib/admin-actions";
+import { setStatus, toggleChecklist, recordPayment, copyProgram, replyCheckIn, saveNotes } from "@/lib/admin-actions";
 import { quizSteps, answerLabel } from "@/content/quiz";
 import { Badge, Panel, field, label } from "@/components/admin/ui";
 import { SaveButton } from "@/components/admin/save-button";
 import { signedPhotoUrls, type CheckIn } from "@/lib/athlete";
 import { ProgressView } from "@/components/athlete/progress-view";
+import { ProgramBuilder } from "@/components/admin/program-builder";
+import { toProgram } from "@/content/program";
 
 const TABS = ["overview", "answers", "payments", "program", "checkins", "notes"] as const;
 type Tab = (typeof TABS)[number];
@@ -39,7 +42,7 @@ async function Athlete({ params, searchParams }: Pick<PageProps<"/[lang]/admin/a
   if (!p) notFound();
 
   const status = p.status === "active" && p.ends_on && p.ends_on < today() ? "expired" : p.status;
-  const plans = d.plans.items as Record<string, { name: string }>;
+  const planNames = await getPlanNames(lang);
 
   return (
     <div className="hero">
@@ -54,7 +57,7 @@ async function Athlete({ params, searchParams }: Pick<PageProps<"/[lang]/admin/a
       </div>
       <p className="fade mt-2 text-mute" style={{ animationDelay: "220ms" }}>
         {p.email}
-        {p.plan_id && ` · ${plans[p.plan_id]?.name ?? p.plan_id}`}
+        {p.plan_id && ` · ${planNames[p.plan_id] ?? p.plan_id}`}
         {p.ends_on && ` · ${fmtDate(lang, p.starts_on)} – ${fmtDate(lang, p.ends_on)}`}
       </p>
 
@@ -87,7 +90,7 @@ async function Athlete({ params, searchParams }: Pick<PageProps<"/[lang]/admin/a
         {tab === "overview" && <OverviewTab lang={lang} d={d} p={p} status={status} supabase={supabase} />}
         {tab === "answers" && <AnswersTab lang={lang} d={d} id={id} supabase={supabase} />}
         {tab === "payments" && <PaymentsTab lang={lang} d={d} p={p} supabase={supabase} />}
-        {tab === "program" && <ProgramTab d={d} id={id} supabase={supabase} />}
+        {tab === "program" && <ProgramTab lang={lang} d={d} id={id} supabase={supabase} />}
         {tab === "checkins" && <CheckInsTab lang={lang} d={d} id={id} supabase={supabase} />}
         {tab === "notes" && <NotesTab d={d} id={id} supabase={supabase} />}
       </div>
@@ -139,7 +142,7 @@ async function OverviewTab({ lang, d, p, status, supabase }: { lang: Locale; d: 
               [t.email, p.email],
               [t.language, p.locale === "el" ? "Ελληνικά" : "English"],
               [t.joined, fmtDate(lang, p.created_at)],
-              [t.plan, p.plan_id ? (d.plans.items as Record<string, { name: string }>)[p.plan_id]?.name ?? p.plan_id : "—"],
+              [t.plan, p.plan_id ? (await getPlanNames(lang))[p.plan_id] ?? p.plan_id : "—"],
               [t.period, p.ends_on ? `${fmtDate(lang, p.starts_on)} – ${fmtDate(lang, p.ends_on)}` : "—"],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">
@@ -290,26 +293,40 @@ async function PaymentsTab({ lang, d, p, supabase }: { lang: Locale; d: Dictiona
   );
 }
 
-async function ProgramTab({ d, id, supabase }: { d: Dictionary; id: string; supabase: SB }) {
-  const t = d.admin.profile;
-  const { data } = await supabase.from("programs").select("training, nutrition, supplements, published").eq("user_id", id).maybeSingle();
-  const text = (v: unknown) => ((v as { text?: string })?.text ?? "");
+async function ProgramTab({ lang, d, id, supabase }: { lang: Locale; d: Dictionary; id: string; supabase: SB }) {
+  const b = d.builder;
+  const [{ data }, { data: others }] = await Promise.all([
+    supabase.from("programs").select("training, nutrition, supplements, published, updated_at").eq("user_id", id).maybeSingle(),
+    supabase.from("programs").select("user_id, profiles!inner(full_name)").neq("user_id", id),
+  ]);
+  const sources = (others ?? [])
+    .map((o) => ({ id: o.user_id as string, name: (o.profiles as unknown as { full_name: string }).full_name }))
+    .sort((x, y) => x.name.localeCompare(y.name));
   return (
-    <form action={saveProgram} className="flex flex-col gap-5">
-      <input type="hidden" name="user_id" value={id} />
-      <p className="max-w-[64ch] text-mute">{t.programHint}</p>
-      {(["training", "nutrition", "supplements"] as const).map((k) => (
-        <div key={k}>
-          <label htmlFor={k} className="mb-2 block text-lg font-medium">{t[k]}</label>
-          <textarea id={k} name={k} rows={k === "supplements" ? 5 : 12} defaultValue={text(data?.[k])} className={`${field} resize-y font-[inherit] leading-relaxed`} />
-        </div>
-      ))}
-      <label className="flex min-h-11 cursor-pointer items-center gap-3">
-        <input type="checkbox" name="published" defaultChecked={data?.published ?? false} className="h-5 w-5 accent-pine" />
-        {t.published}
-      </label>
-      <div><SaveButton saved={d.admin.saved} label={t.saveProgram} /></div>
-    </form>
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-wrap items-end justify-between gap-5">
+        {sources.length > 0 ? (
+          <form action={copyProgram} className="flex flex-wrap items-end gap-3">
+            <input type="hidden" name="user_id" value={id} />
+            <div>
+              <label htmlFor="from_user" className={label}>{b.copyFrom}</label>
+              <select id="from_user" name="from_user" required defaultValue="" className={`${field} min-w-[15rem]`}>
+                <option value="" disabled>{b.copyChoose}</option>
+                {sources.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+              </select>
+            </div>
+            <SaveButton saved={d.admin.saved} label={b.copy} variant="outline" />
+            <p className="basis-full text-sm text-mute">{b.copyHint}</p>
+          </form>
+        ) : <span />}
+        {data && (
+          <a href={`/api/program-pdf?lang=${lang}&user=${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-[0.95rem] transition-colors hover:border-pine hover:text-pine">
+            {b.downloadPdf}
+          </a>
+        )}
+      </div>
+      <ProgramBuilder key={data?.updated_at ?? "new"} b={b} saved={d.admin.saved} userId={id} initial={toProgram(data)} published={data?.published ?? false} />
+    </div>
   );
 }
 

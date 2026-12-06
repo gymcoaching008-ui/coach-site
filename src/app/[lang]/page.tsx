@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/content/locales";
-import { plans } from "@/content/site";
+import { getFaq, getPlans } from "@/lib/site-content";
 import { getDictionary, type Dictionary } from "./dictionaries";
 import { Hero } from "@/components/hero";
 import { Reveal } from "@/components/reveal";
@@ -19,7 +19,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <HowItWorks d={d} />
       <Plans lang={lang} d={d} />
       <About d={d} />
-      <Faq d={d} />
+      <Faq lang={lang} d={d} />
       <Closing lang={lang} d={d} />
     </>
   );
@@ -86,8 +86,9 @@ function HowItWorks({ d }: { d: Dictionary }) {
   );
 }
 
-function Plans({ lang, d }: P) {
+async function Plans({ lang, d }: P) {
   const t = d.plans;
+  const plans = await getPlans(lang);
   const fmt = new Intl.NumberFormat(lang === "el" ? "el-GR" : "en-IE", {
     style: "currency",
     currency: "EUR",
@@ -104,11 +105,14 @@ function Plans({ lang, d }: P) {
 
         <ul className="mt-16 grid gap-5 md:grid-cols-3">
           {plans.map((p, i) => {
-            const item = t.items[p.id];
+            const item = p;
             return (
               <li key={p.id} className="fade" style={delay(100 + i * 120)}>
-                <article className="lift flex h-full flex-col rounded-3xl border border-line p-9">
-                  <h3 className="text-lg font-medium">{item.name}</h3>
+                <article className={`lift flex h-full flex-col rounded-3xl border p-9 ${p.featured ? "border-pine/50 bg-white/60" : "border-line"}`}>
+                  <h3 className="flex flex-wrap items-center justify-between gap-3 text-lg font-medium">
+                    {item.name}
+                    {p.featured && <span className="rounded-full bg-pine px-3 py-1 text-xs font-normal text-paper">{t.featured}</span>}
+                  </h3>
                   <p className="mt-7 text-6xl leading-none font-extralight tracking-[-0.05em]">{fmt.format(p.price)}</p>
                   <p className="mt-2.5 min-h-5 text-sm text-mute">
                     {p.months > 1 ? t.perMonth.replace("{price}", fmt.format(Math.round(p.price / p.months))) : ""}
@@ -166,13 +170,14 @@ function About({ d }: { d: Dictionary }) {
   );
 }
 
-function Faq({ d }: { d: Dictionary }) {
+async function Faq({ lang, d }: { lang: Locale; d: Dictionary }) {
+  const items = await getFaq(lang);
   return (
     <Reveal as="section" id="faq" className="border-t border-line">
       <div className={`${wrap} ${pad} grid items-start gap-14 lg:grid-cols-2`}>
         <h2 className={h2}><span className="mask"><span>{d.faq.title}</span></span></h2>
         <div className="fade border-t border-line">
-          {d.faq.items.map((item) => (
+          {items.map((item) => (
             <details key={item.q} className="border-b border-line">
               <summary className="flex min-h-11 items-center justify-between gap-6 py-6 text-[1.1875rem]">
                 {item.q}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-type Labels = { overview: string; leads: string; athletes: string; payments: string };
+type Labels = { overview: string; leads: string; athletes: string; payments: string; site: string };
 
 // Reads the address to highlight the current tab. The layout wraps it in
 // <Suspense> with <AdminNavLinks active={null}> as the fallback.
@@ -17,6 +17,7 @@ export function AdminNavLinks({ lang, labels, active }: { lang: string; labels: 
     { href: `/${lang}/admin/leads`, label: labels.leads },
     { href: `/${lang}/admin/athletes`, label: labels.athletes },
     { href: `/${lang}/admin/payments`, label: labels.payments },
+    { href: `/${lang}/admin/site`, label: labels.site },
   ];
   return (
     <nav aria-label="Coach" className="-mx-6 overflow-x-auto px-6 md:mx-0 md:px-0">
